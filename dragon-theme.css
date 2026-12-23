@@ -9867,3 +9867,84 @@ body.dragon-vietnam-page [hidden] { display: none !important; }
   body.dragon-vietnam-page .vf-header .brand-label { font-size: .78rem; }
   body.dragon-vietnam-page .vf-back { font-size: .72rem; }
 }
+
+
+/* VIETNAM.FD — DLV menu shell, scoped to this independent venue. */
+body.vf-dlv-interface .vf-app { padding-bottom: calc(var(--dock-h) + var(--safe-bottom) + 35px); }
+body.vf-dlv-interface .vf-header-wrap { top: max(6px, env(safe-area-inset-top)); z-index: 60; }
+body.vf-dlv-interface .vf-header { grid-template-columns: minmax(0,1fr) auto auto; margin-bottom: 10px; }
+body.vf-dlv-interface .vf-ua { font: 800 .85rem var(--font-body); color: var(--text); background: var(--ng-panel-soft); border: 1px solid var(--ng-outline-soft); border-radius: 14px; padding: 10px; }
+body.vf-dlv-interface .vf-dlv-hero { padding: 0; overflow: hidden; margin-bottom: 12px; }
+body.vf-dlv-interface .vf-dlv-hero::after { display: none; }
+body.vf-dlv-interface .vf-hero-media { display: grid; place-items: center; position: relative; isolation: isolate; min-height: 240px; overflow: hidden; background: var(--ng-panel-soft) center / cover; }
+body.vf-dlv-interface .vf-hero-media > img { width: 100%; height: clamp(210px,32vw,320px); object-fit: contain; object-position: center; }
+body.vf-dlv-interface .vf-hero-overlay { position: absolute; z-index: 2; inset: auto 0 0; padding: 40px 18px 16px; background: linear-gradient(transparent,rgba(8,5,18,.92)); }
+body.vf-dlv-interface .vf-hero-overlay h1 { margin: 3px 0 0; font-size: clamp(1.7rem,6vw,3rem); color: var(--text); line-height: 1.1; }
+body.vf-dlv-interface .vf-hero-overlay small { color: var(--brandB); }
+body.vf-dlv-interface .vf-social { position: relative; z-index: 3; display: flex; justify-content: center; gap: 12px; padding: 10px 14px; }
+body.vf-dlv-interface .vf-social .social-link { width: 44px; height: 44px; display: grid; place-items: center; text-decoration: none; border-radius: 15px; }
+body.vf-dlv-interface .vf-social .social-link img { width: 24px; height: 24px; object-fit: contain; }
+body.vf-dlv-interface .vf-pdf { font: 800 13px var(--font-display); }
+body.vf-dlv-interface .vf-workspace { display: block; padding: 0; margin: 0; isolation: auto; }
+body.vf-dlv-interface .vf-toolbar { top: calc(max(6px, env(safe-area-inset-top)) + 66px); padding: 7px; z-index: 30; }
+body.vf-dlv-interface .vf-tabs { padding: 2px 2px 7px; }
+body.vf-dlv-interface .vf-tools { margin: 0; }
+body.vf-dlv-interface .vf-searchbar input { width: auto; flex: 1 1 0; }
+body.vf-dlv-interface .vf-menu { scroll-margin-top: calc(145px + env(safe-area-inset-top)); }
+body.vf-dlv-interface .vf-list { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; }
+body.vf-dlv-interface .vf-card { padding: 10px; gap: 8px; min-height: 0; border-radius: 26px; }
+body.vf-dlv-interface .vf-card .thumb-wrap { position: relative; margin: -4px -4px 0; }
+body.vf-dlv-interface .vf-thumb { display: grid; width: 100%; aspect-ratio: 1.35; border: none; color: var(--muted); cursor: pointer; padding: 0; overflow: hidden; border-radius: 20px; background: var(--glass-3); }
+body.vf-dlv-interface .vf-thumb img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+body.vf-dlv-interface .vf-no-photo .vf-thumb { place-items: center; background: radial-gradient(ellipse at 32% 22%,rgba(183,142,255,.19),transparent 65%),var(--glass-3); }
+body.vf-dlv-interface .vf-no-photo-label { padding: 5px; color: var(--muted); font-size: .75rem; }
+body.vf-dlv-interface .vf-card .info { z-index: 2; }
+body.vf-dlv-interface .vf-name { font: 800 1.02rem/1.25 var(--font-display); text-align: start; color: var(--text); cursor: pointer; border: 0; background: none; padding: 0; white-space: normal; overflow-wrap: anywhere; }
+body.vf-dlv-interface .vf-card .vf-desc { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: .8rem; flex: 1; }
+body.vf-dlv-interface .vf-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px; }
+body.vf-dlv-interface .vf-foot .price { font-size: .95rem; }
+body.vf-dlv-interface .vf-foot .add { min-height: 40px; font-size: .78rem; padding: 7px 12px; }
+body.vf-dlv-interface .vf-foot .qty { padding: 3px 4px; gap: 4px; }
+body.vf-dlv-interface .vf-foot .qty button { width: 28px; height: 28px; }
+body.vf-dlv-interface .vf-list.as-list { grid-template-columns: 1fr; }
+body.vf-dlv-interface .vf-list.as-list .vf-card { display: grid; grid-template-columns: 102px minmax(0,1fr); grid-template-rows: auto auto auto; align-items: center; column-gap: 12px; }
+body.vf-dlv-interface .vf-list.as-list .thumb-wrap { margin: 0; grid-row: 1 / span 3; }
+body.vf-dlv-interface .vf-list.as-list .vf-thumb { height: 102px; aspect-ratio: 1; }
+body.vf-dlv-interface .vf-list.as-list .vf-name,body.vf-dlv-interface .vf-list.as-list .vf-desc,body.vf-dlv-interface .vf-list.as-list .vf-foot { grid-column: 2; }
+body.vf-dlv-interface .vf-contact { position:relative; padding:16px; margin:14px 0; border-radius:24px; }
+body.vf-dlv-interface .vf-contact h2 { font: 800 1.2rem var(--font-display); margin: 0 0 8px; }
+body.vf-dlv-interface .vf-contact-row { position: relative; display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 13px 0; border-bottom: 1px solid var(--line); text-decoration: none; overflow-wrap: anywhere; }
+body.vf-dlv-interface .vf-dlv-dock { width: min(var(--phone-w), calc(100% - 10px)); min-height: 68px; }
+body.vf-dlv-interface .vf-dock-home { text-decoration: none; }
+body.vf-dlv-interface .vf-dock-symbol { width: 27px; height: 27px; font-size: 29px; line-height: 27px; font-weight: 900; display: block; text-align: center; }
+body.vf-dlv-interface .vf-dlv-sheet { position: fixed; inset: auto 0 0; margin: 0 auto; transform: none; max-height: 88dvh; width: min(520px, calc(100% - 10px)); background-color: var(--bg-2); }
+body.vf-dlv-interface .vf-dlv-sheet:not([open]) { display: none; }
+body.vf-dlv-interface .vf-dlv-sheet::backdrop { background: rgba(4,2,12,.66); backdrop-filter: blur(3px); }
+body.vf-dlv-interface .vf-dlv-sheet > h3 { margin: 8px 45px 14px 0; }
+body.vf-dlv-interface .vf-dlv-sheet .sheet-close { z-index: 2; }
+body.vf-dlv-interface .vf-dlv-sheet .dish-head { margin-right: 42px; }
+body.vf-dlv-interface .vf-dlv-sheet .dish-title { min-width: 0; overflow-wrap: anywhere; }
+body.vf-dlv-interface .vf-dlv-sheet .dish-price { white-space: nowrap; font-size: .95rem; }
+body.vf-dlv-interface .vf-dish-thumb { aspect-ratio: 1.5; }
+body.vf-dlv-interface .vf-dish-thumb img { width: 100%; height:100%; object-fit: contain; }
+body.vf-dlv-interface .vf-dlv-sheet .dish-actions { grid-template-columns: 44px 28px 44px minmax(0,1fr); gap: 6px; }
+body.vf-dlv-interface .vf-dlv-sheet .dish-actions .btn { padding: 8px; }
+body.vf-dlv-interface .vf-menu-links { display: grid; gap: 10px; }
+body.vf-dlv-interface .vf-menu-links .btn, body.vf-dlv-interface .vf-call { text-align: center; text-decoration: none; }
+body.vf-dlv-interface .vf-cart-row strong { overflow-wrap: anywhere; }
+body.vf-dlv-interface .vf-status textarea { width: 100%; min-height: 100px; }
+@media(max-width:850px){ body.vf-dlv-interface .vf-list { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media(max-width:560px){
+ body.vf-dlv-interface .vf-list { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9px; }
+ body.vf-dlv-interface .vf-card { border-radius: 19px; padding: 8px; gap: 7px; }
+ body.vf-dlv-interface .vf-thumb { border-radius: 15px; aspect-ratio: 1.15; }
+ body.vf-dlv-interface .vf-name { font-size: .86rem; }
+ body.vf-dlv-interface .vf-card .vf-desc { font-size: .72rem; }
+ body.vf-dlv-interface .vf-foot .add { padding: 6px 10px; font-size: .76rem; min-height: 36px; }
+ body.vf-dlv-interface .vf-foot .price { font-size: .87rem; }
+ body.vf-dlv-interface .vf-list.as-list .vf-card { grid-template-columns: 90px minmax(0,1fr); }
+ body.vf-dlv-interface .vf-list.as-list .vf-thumb { height: 90px; }
+ body.vf-dlv-interface .vf-hero-media { min-height: 210px; }
+ body.vf-dlv-interface .vf-hero-media > img { height: 210px; }
+}
+@media(max-width:345px){ body.vf-dlv-interface .vf-list:not(.as-list){ grid-template-columns: 1fr; } }
