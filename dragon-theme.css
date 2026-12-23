@@ -9948,3 +9948,40 @@ body.vf-dlv-interface .vf-status textarea { width: 100%; min-height: 100px; }
  body.vf-dlv-interface .vf-hero-media > img { height: 210px; }
 }
 @media(max-width:345px){ body.vf-dlv-interface .vf-list:not(.as-list){ grid-template-columns: 1fr; } }
+
+/* VIETNAM.FD: DLV native structure; only venue-specific exceptions. */
+body.vietnam-dlv-exact .hero-media { background-position: center 40%; background-size: cover; }
+body.vietnam-dlv-exact .hero-media .promo { width: 100%; object-fit: contain; object-position: center; background: transparent; }
+body.vietnam-dlv-exact .venue-banner-name { position:absolute; z-index:3; top:14%; right:6%; max-width:92%; font:900 clamp(1.3rem,5vw,3rem)/1 var(--font-display); text-shadow:0 3px 12px #000; color:#fff; pointer-events:none; }
+body.vietnam-dlv-exact .venue-thumb { cursor:pointer; display:grid; place-items:center; }
+body.vietnam-dlv-exact .venue-thumb img { width:100%; height:100%; object-fit:cover; }
+body.vietnam-dlv-exact .venue-no-photo { font-size:.75rem; color:var(--muted); text-align:center; padding:8px; }
+body.vietnam-dlv-exact .name[role=button] { cursor:pointer; }
+body.vietnam-dlv-exact .venue-dish-thumb img { width:100%; height:100%; object-fit:contain; }
+body.vietnam-dlv-exact .vf-native-sheet { margin:0; inset:auto auto 0 50%; transform:translateX(-50%); background-color:var(--bg-2); }
+body.vietnam-dlv-exact .vf-native-sheet:not([open]) { display:none; }
+body.vietnam-dlv-exact .vf-native-sheet::backdrop { background:rgba(4,2,12,.7); backdrop-filter:blur(3px); }
+body.vietnam-dlv-exact .vf-native-sheet .sheet-close { z-index:4; }
+body.vietnam-dlv-exact .vf-native-sheet .dish-head { padding-right:42px; }
+body.vietnam-dlv-exact .vf-native-sheet .dish-title { min-width:0; overflow-wrap:anywhere; }
+body.vietnam-dlv-exact .vf-native-sheet .dish-actions { grid-template-columns:42px 26px 42px minmax(0,1fr); gap:6px; }
+body.vietnam-dlv-exact .vf-native-sheet .dish-actions .btn { padding-inline:8px; }
+body.vietnam-dlv-exact .vf-call { text-align:center; text-decoration:none; }
+body.vietnam-dlv-exact .field[hidden],body.vietnam-dlv-exact [hidden] { display:none!important; }
+body.vietnam-dlv-exact #content { scroll-margin-top:calc(var(--safe-top) + 145px); }
+body.vietnam-dlv-exact #localOrders .status-card { margin:8px 0; }
+body.vietnam-dlv-exact #paymentStatus textarea { width:100%; min-height:110px; }
+@media(max-width:560px){
+ body.vietnam-dlv-exact .bar { display:grid; grid-template-columns:minmax(0,1fr) auto auto; gap:8px; align-items:center; }
+ body.vietnam-dlv-exact .bar .nav-pop { position:absolute; }
+ body.vietnam-dlv-exact .brand { min-width:0; }
+ body.vietnam-dlv-exact .brand-label { font-size:clamp(.7rem,3.2vw,.9rem); white-space:nowrap; }
+ body.vietnam-dlv-exact .social { flex-wrap:nowrap; gap:8px; padding-left:6px; padding-right:6px; }
+ body.vietnam-dlv-exact .social-link:not(.pay-switcher) { flex:0 0 46px; width:46px; height:46px; }
+ body.vietnam-dlv-exact .pay-switcher { flex:0 1 144px; min-width:104px; }
+ body.vietnam-dlv-exact .list:not(.as-list) { grid-template-columns:repeat(2,minmax(0,1fr)); }
+ body.vietnam-dlv-exact .list:not(.as-list) .card { min-width:0; }
+ body.vietnam-dlv-exact .list:not(.as-list) .thumb-wrap { width:auto; }
+ body.vietnam-dlv-exact .list:not(.as-list) .thumb { width:100%; }
+ body.vietnam-dlv-exact .dock-btn::after { font-size:clamp(.48rem,2.25vw,.62rem); }
+}
