@@ -591,27 +591,18 @@
       }
     }
   </style>
+<link rel="stylesheet" href="dragon-header.css">
 </head>
 <body class="dragon-entry dragon-entry-qr">
   <div class="intro-screen" aria-hidden="true"></div>
-  <main class="landing">
+  <main class="landing"><header class="header dg-unified-header" data-dg-simple><div class="bar"><a class="brand" href="HOME.html" aria-label="DRAGON GO"><img class="mark" src="logo.png" alt=""><span class="brand-label">DRAGON GO</span></a><div class="lang"><select id="langSelect" aria-label="Language"><option value="ru">🇺🇦 RU</option><option value="ua">🇺🇦 UA</option><option value="vn">🇻🇳 VN</option><option value="zh">🇨🇳 ZH</option><option value="pl">🇵🇱 PL</option><option value="de">🇩🇪 DE</option></select></div><button type="button" class="burger" id="dgBurger" aria-label="Навігація" aria-expanded="false" aria-controls="dgNav"><span class="dg-hamburger" aria-hidden="true"><i></i><i></i><i></i></span></button><nav class="dg-simple-nav" id="dgNav" aria-label="Навігація" hidden><a href="HOME.html" data-dg-label="home">Головна</a><a href="menu.html" data-dg-label="menu">Меню</a><a href="mao.html" data-dg-label="mao">MAO</a><a href="vietnam-fd.html" data-dg-label="vietnam">VIETNAM.FD</a><a href="market.html" data-dg-label="market">Магазини</a><a href="profil.html" data-dg-label="profile">Профіль</a></nav></div></header>
     <section class="hero-card brand-card" aria-labelledby="homeTitle">
       <a class="brand" href="https://jktigr.github.io/DRAGON-GO/HOME.html" id="brandMenuLink" aria-label="Open DRAGON HOME" data-i18n-aria-label="brandMenuLabel">
         <img src="logo-glass.png" alt="DRAGON logo">
         <span class="brand-stack">
           <span class="brand-head">
             <strong>DRAGON GO</strong>
-            <label class="lang-switch">
-              <span aria-hidden="true">🌐</span>
-              <select id="langSelect" aria-label="Language" data-i18n-aria-label="languageSelectLabel">
-                <option value="ru">🇺🇦 RU</option>
-                <option value="ua">🇺🇦 UA</option>
-                <option value="vn">🇻🇳 VN</option>
-                <option value="zh">🇨🇳 ZH</option>
-                <option value="pl">🇵🇱 PL</option>
-                <option value="de">🇩🇪 DE</option>
-              </select>
-            </label>
+            
           </span>
         </span>
       </a>
@@ -1012,5 +1003,6 @@
       iphoneButton?.addEventListener("click", handleIphoneInstall);
     })();
   </script>
+<script src="dragon-header.js"></script>
 </body>
 </html>

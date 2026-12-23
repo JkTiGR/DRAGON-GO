@@ -41,11 +41,12 @@
       .code { font-size: 0.7rem; padding: 0.15rem 0.4rem; }
     }
   </style>
+<link rel="stylesheet" href="dragon-header.css">
 </head>
 <body>
   <div class="app">
     <!-- Header -->
-    <header class="header">
+    <header class="header dg-unified-header">
       <div class="bar">
         <h1 class="brand" id="brandTap"><img class="mark" src="logo.png" alt="Logo"><span class="brand-label">DRAGON GO</span></h1>
 
@@ -60,7 +61,7 @@
           </select>
         </div>
 
-        <button class="burger" id="burgerBtn" aria-haspopup="true" aria-expanded="false" aria-controls="navPop">☰</button>
+        <button class="burger" id="burgerBtn" aria-haspopup="true" aria-expanded="false" aria-controls="navPop"><span class="dg-hamburger" aria-hidden="true"><i></i><i></i><i></i></span></button>
 
       <nav class="nav-pop bolt-drawer" id="navPop" role="menu" aria-label="Main menu">
           <div class="nav-main">
@@ -3390,7 +3391,7 @@ ${lines}`;
       }
 
       function islandThreshold(){
-        return isDesktopLayout() ? Number.POSITIVE_INFINITY : 80;
+        return Number.POSITIVE_INFINITY;
       }
       let islandActive = false;
 

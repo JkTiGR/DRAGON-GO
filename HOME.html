@@ -1458,20 +1458,7 @@
     }
   
     /* Compact, centered home header and consistent restaurant cards. */
-    body.dragon-entry-home .header .bar{
-      grid-template-columns:58px minmax(0,1fr) 58px;
-      grid-template-areas:"language brand menu";
-      gap:4px;min-height:47px;height:47px;max-width:540px;width:calc(100% - 12px);
-      margin:0 auto 10px;padding:3px 8px;border-radius:22px;
-      align-items:center;justify-items:center;
-    }
-    body.dragon-entry-home .header .brand{grid-area:brand;display:flex;justify-content:center;align-items:center;gap:6px;margin:0;padding:0;min-width:0;width:100%;white-space:nowrap;line-height:1.1}
-    body.dragon-entry-home .header .brand .mark{width:25px;height:25px;flex:0 0 25px;object-fit:contain}
-    body.dragon-entry-home .header .brand-label{font-size:clamp(.72rem,3.1vw,.96rem);letter-spacing:.09em;white-space:nowrap}
-    body.dragon-entry-home .header .lang{grid-area:language;width:100%;margin:0;display:flex;justify-content:center}
-    body.dragon-entry-home .header .lang select{width:58px;min-width:0;max-width:100%;height:38px;min-height:38px;padding:3px 3px;font-size:.78rem;text-align:center;text-align-last:center;border-radius:13px;appearance:none;-webkit-appearance:none;background-image:none}
-    body.dragon-entry-home .header .burger{grid-area:menu;margin:0;width:38px;height:38px;min-width:38px;min-height:38px;flex:0 0 38px;border-radius:13px;justify-self:center}
-    body.dragon-entry-home .header .nav-pop{position:absolute;justify-self:initial}
+    
     body.dragon-entry-home .restaurant-unified{display:grid;grid-template-rows:auto 1fr;gap:0;padding:0!important;border-radius:21px;overflow:hidden;min-width:0;align-content:start}
     body.dragon-entry-home .restaurant-unified[hidden]{display:none!important}
     body.dragon-entry-home .restaurant-unified .restaurant-cover-unified{height:auto!important;aspect-ratio:16/9;min-height:0;max-height:none;isolation:isolate;border:0;border-radius:20px 20px 0 0;box-shadow:none;background:#19142a}
@@ -1489,7 +1476,7 @@
     body.dragon-entry-home .restaurant-cuisine{font-weight:750;color:#f6f0ff;font-size:.9rem;line-height:1.3}
     body.dragon-entry-home .restaurant-location{display:flex;gap:6px;align-items:flex-start;font-size:.79rem;line-height:1.35;color:#c8c0d9}
     body.dragon-entry-home .restaurant-pin{flex:none;font-size:.8rem}
-    @media(max-width:355px){body.dragon-entry-home .header .bar{grid-template-columns:52px minmax(0,1fr) 52px;padding-inline:5px;gap:2px}body.dragon-entry-home .header .lang select{width:52px;font-size:.72rem}body.dragon-entry-home .header .brand{gap:4px}body.dragon-entry-home .header .brand .mark{width:22px;height:22px;flex-basis:22px}}
+    
     @media(min-width:768px){body.dragon-entry-home .restaurant-brand-overlay{inset:auto 14px 14px 14px}body.dragon-entry-home .restaurant-details{padding:12px 15px 14px}}
 
   
@@ -1501,10 +1488,11 @@
     @media(min-width:1280px){body.dragon-entry-home .dock{bottom:20px;width:min(460px,calc(100% - 24px))}}
 
   </style>
+<link rel="stylesheet" href="dragon-header.css">
 </head>
 <body class="dragon-entry dragon-entry-home">
   <main class="app">
-    <header class="header">
+    <header class="header dg-unified-header">
       <div class="bar">
         <h1 class="brand" id="brandTap">
           <img class="mark" src="logo.png" alt="Logo">
@@ -1522,13 +1510,7 @@
           </select>
         </div>
 
-        <button class="burger" id="burgerBtn" aria-haspopup="true" aria-expanded="false" aria-controls="navPop">
-          <svg class="burger-icon" viewBox="0 0 16 16" aria-hidden="true">
-            <line x1="2" y1="4" x2="14" y2="4"></line>
-            <line x1="2" y1="8" x2="14" y2="8"></line>
-            <line x1="2" y1="12" x2="14" y2="12"></line>
-          </svg>
-        </button>
+        <button class="burger" id="burgerBtn" aria-haspopup="true" aria-expanded="false" aria-controls="navPop"><span class="dg-hamburger" aria-hidden="true"><i></i><i></i><i></i></span></button>
 
       <nav class="nav-pop bolt-drawer" id="navPop" role="menu" aria-label="Main menu" data-i18n-aria-label="mainMenuLabel">
           <div class="nav-main">

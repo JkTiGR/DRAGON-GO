@@ -87,11 +87,12 @@
     }
   </style>
 
+<link rel="stylesheet" href="dragon-header.css">
 </head>
 <body class="vietnam-dlv-exact">
   <div class="app">
     <!-- Header -->
-    <header class="header">
+    <header class="header dg-unified-header">
       <div class="bar">
         <h1 class="brand" id="brandTap"><img class="mark" src="logo.png" alt="Logo"><span class="brand-label">DRAGON GO</span></h1>
 
@@ -106,7 +107,7 @@
           </select>
         </div>
 
-        <button class="burger" id="burgerBtn" aria-haspopup="true" aria-expanded="false" aria-controls="navPop">☰</button>
+        <button class="burger" id="burgerBtn" aria-haspopup="true" aria-expanded="false" aria-controls="navPop"><span class="dg-hamburger" aria-hidden="true"><i></i><i></i><i></i></span></button>
 
       <nav class="nav-pop bolt-drawer" id="navPop" role="menu" aria-label="Main menu">
           <div class="nav-main">
@@ -222,8 +223,8 @@ const menuNotes={ua:'Зовнішній вигляд страв може від�
 
 const catalog=new Map(),groups=new Map();
 DATA.forEach(([cat,items],ci)=>items.forEach(([name,desc,raw,original],i)=>{const key=ci+'-'+i,variants=typeof raw==='number'?[['',raw]]:raw.split('|').map(v=>{const [label,price]=v.split(':');return[label,Number(price)]});const itemsForDish=variants.map(([label,price],vi)=>{const id=key+'-'+vi,item={id,key,name,desc,original,label,price,cat};catalog.set(id,item);return item});groups.set(key,{key,cat,name,desc,original,variants:itemsForDish})}));
-try{const saved=JSON.parse(localStorage.getItem(KEY)||'{}');for(const [id,q] of Object.entries(saved))if(catalog.has(id)&&Number.isInteger(q)&&q>0&&q<=99)basket[id]=q;const n=JSON.parse(localStorage.getItem(NOTEKEY)||'{}');for(const [id,v] of Object.entries(n))if(basket[id]&&typeof v==='string')notes[id]=v.slice(0,300);view=localStorage.getItem(VIEWKEY)==='list'?'list':'grid';const l=localStorage.getItem(LANGKEY);if(UI[l])lang=l;const d=JSON.parse(localStorage.getItem(ORDERKEY)||'[]');if(Array.isArray(d))drafts=d.filter(x=>x&&typeof x.code==='string'&&typeof x.text==='string').slice(0,20)}catch(e){}
-function persist(){try{localStorage.setItem(KEY,JSON.stringify(basket));localStorage.setItem(NOTEKEY,JSON.stringify(notes));localStorage.setItem(VIEWKEY,view);localStorage.setItem(LANGKEY,lang);localStorage.setItem(ORDERKEY,JSON.stringify(drafts))}catch(e){}}
+try{const saved=JSON.parse(localStorage.getItem(KEY)||'{}');for(const [id,q] of Object.entries(saved))if(catalog.has(id)&&Number.isInteger(q)&&q>0&&q<=99)basket[id]=q;const n=JSON.parse(localStorage.getItem(NOTEKEY)||'{}');for(const [id,v] of Object.entries(n))if(basket[id]&&typeof v==='string')notes[id]=v.slice(0,300);view=localStorage.getItem(VIEWKEY)==='list'?'list':'grid';const l=localStorage.getItem('CD_LANG')||localStorage.getItem(LANGKEY);if(UI[l])lang=l;const d=JSON.parse(localStorage.getItem(ORDERKEY)||'[]');if(Array.isArray(d))drafts=d.filter(x=>x&&typeof x.code==='string'&&typeof x.text==='string').slice(0,20)}catch(e){}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(basket));localStorage.setItem(NOTEKEY,JSON.stringify(notes));localStorage.setItem(VIEWKEY,view);localStorage.setItem(LANGKEY,lang);localStorage.setItem('CD_LANG',lang);localStorage.setItem(ORDERKEY,JSON.stringify(drafts))}catch(e){}}
 function open(id){closeNav();$('langPopup').classList.remove('show');const d=$(id);if(!d.open){d.showModal();document.body.classList.add('sheet-open');document.body.style.overflow='hidden'}}
 function close(id){const d=$(id);if(d.open)d.close()}
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>close(b.dataset.close));

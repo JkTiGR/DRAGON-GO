@@ -96,10 +96,11 @@
       .courier-map iframe{height:200px}
     }
   </style>
+<link rel="stylesheet" href="dragon-header.css">
 </head>
 <body>
   <div class="app">
-    <header class="header">
+    <header class="header dg-unified-header">
       <div class="bar">
         <h1 class="brand"><a href="https://jktigr.github.io/DRAGON-GO/HOME.html" class="profile-brand-link"><img class="mark" src="logo.png" alt="Logo"><span class="brand-label">DRAGON GO</span></a></h1>
         <div class="lang">
@@ -112,7 +113,7 @@
             <option value="de">🇩🇪 DE</option>
           </select>
         </div>
-        <button class="burger" id="burgerBtn" aria-haspopup="true" aria-expanded="false" aria-controls="navPop">☰</button>
+        <button class="burger" id="burgerBtn" aria-haspopup="true" aria-expanded="false" aria-controls="navPop"><span class="dg-hamburger" aria-hidden="true"><i></i><i></i><i></i></span></button>
 
       <nav class="nav-pop bolt-drawer" id="navPop" role="menu" aria-label="Main menu">
           <div class="nav-main">
@@ -1562,7 +1563,7 @@
       }
 
       function syncProfileBrand() {
-        document.body.classList.toggle('profile-brand-compact', window.scrollY > 18);
+        document.body.classList.remove('profile-brand-compact');
       }
 
       function bindEvents() {

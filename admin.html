@@ -7,8 +7,10 @@
   <title>CYBER DRAGON — Admin Panel</title>
   <link rel="icon" href="logo.png">
   <link rel="stylesheet" href="dragon-theme.css">
+<link rel="stylesheet" href="dragon-header.css">
 </head>
 <body class="dragon-admin-page">
+<header class="header dg-unified-header" data-dg-simple><div class="bar"><a class="brand" href="HOME.html" aria-label="DRAGON GO"><img class="mark" src="logo.png" alt=""><span class="brand-label">DRAGON GO</span></a><div class="lang"><select id="dgLang" aria-label="Language"><option value="ru">🇺🇦 RU</option><option value="ua">🇺🇦 UA</option><option value="vn">🇻🇳 VN</option><option value="zh">🇨🇳 ZH</option><option value="pl">🇵🇱 PL</option><option value="de">🇩🇪 DE</option></select></div><button type="button" class="burger" id="dgBurger" aria-label="Навігація" aria-expanded="false" aria-controls="dgNav"><span class="dg-hamburger" aria-hidden="true"><i></i><i></i><i></i></span></button><nav class="dg-simple-nav" id="dgNav" aria-label="Навігація" hidden><a href="HOME.html" data-dg-label="home">Головна</a><a href="menu.html" data-dg-label="menu">Меню</a><a href="mao.html" data-dg-label="mao">MAO</a><a href="vietnam-fd.html" data-dg-label="vietnam">VIETNAM.FD</a><a href="market.html" data-dg-label="market">Магазини</a><a href="profil.html" data-dg-label="profile">Профіль</a><a href="kassa_dragon.html" data-dg-label="cashier">Каса</a><a href="monitor_kuhnhya.html" data-dg-label="kitchen">Кухня</a><a href="monitor_klient.html" data-dg-label="monitor">Статуси замовлень</a><a href="admin.html" data-dg-label="admin">Адміністрування</a></nav></div></header>
   <div class="admin-header">
     <div class="logo">
       <img src="logo.png" alt="Logo">
@@ -598,6 +600,7 @@
     
     init();
   </script>
-  <script src="dragon_burger_menu.js"></script>
+  
+<script src="dragon-header.js"></script>
 </body>
 </html>
