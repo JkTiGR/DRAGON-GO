@@ -1,10 +1,14 @@
-const CACHE_NAME = "dragon-go-pwa-v32";
+const CACHE_NAME = "dragon-go-pwa-v33";
 const APP_SHELL = [
   "./",
   "./index.html",
   "./HOME.html",
   "./vietnam-fd.html",
   "./vietnam-fd-photos.js",
+  "./vietnam-fd-ai-photos-1.js",
+  "./vietnam-fd-ai-photos-2.js",
+  "./vietnam-fd-ai-photos-3.js",
+  "./vietnam-fd-ai-photos-4.js",
   "./mao.html",
   "./images/mao/team.jpeg",
   "./images/mao/logo.jpeg",
