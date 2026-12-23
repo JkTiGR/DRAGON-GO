@@ -1,43 +1,189 @@
 <!doctype html>
 <html lang="uk">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0a0616"><meta name="apple-mobile-web-app-capable" content="yes">
-<title>VIETNAM.FD — DRAGON GO</title>
-<link rel="icon" href="logo.png"><link rel="apple-touch-icon" href="app-icon-180.png"><link rel="manifest" href="manifest.json">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="dragon-theme.css">
-</head><body class="dragon-vietnam-page vf-dlv-interface">
-<div class="app vf-app">
-<header class="header vf-header-wrap"><div class="bar vf-header">
-<a class="brand" href="HOME.html" aria-label="DRAGON GO — головна"><img class="mark" src="logo.png" alt=""><span class="brand-label">DRAGON GO</span></a>
-<span class="vf-ua">🇺🇦 UA</span><button type="button" class="burger" id="navButton" aria-label="Меню" aria-haspopup="dialog">☰</button>
-</div></header>
-<section class="hero vf-hero vf-dlv-hero"><div class="vf-hero-media" id="heroMedia"><img id="heroCover" alt="Обкладинка оригінального меню VIETNAM.FD" decoding="async"><div class="vf-hero-overlay"><small>В’єтнамська кухня</small><h1>VIETNAM.FD</h1></div></div>
-<div class="social vf-social"><a class="social-link" href="tel:+380988946366" aria-label="Телефон ресторану">📞</a><a class="social-link social-neon ig-neon" href="https://www.instagram.com/vietnam.fd/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="images/icon/ig.png" alt=""></a><a class="social-link vf-pdf" href="https://drive.google.com/file/d/1PLLrrgFsONOBlc2LU6ZaXvbT9eHbj1ha/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">PDF</a></div></section>
-<section class="workspace-shell vf-workspace">
-<div class="vf-toolbar"><nav class="vf-catbar" aria-label="Категорії"><div id="tabs" class="h-scroll vf-tabs"></div></nav><div class="top-tools vf-tools"><div class="searchbar glass vf-searchbar"><span class="icon" aria-hidden="true">🔎</span><input id="search" type="search" placeholder="Пошук страви або інгредієнта…" autocomplete="off" aria-label="Пошук"><button class="icon-btn" id="searchClear" aria-label="Очистити пошук">✕</button></div></div></div>
-<main id="menu" class="vf-menu"></main><p id="none" class="vf-empty" hidden>Нічого не знайдено. Спробуйте інший запит.</p>
-</section>
-<section id="contactSection" class="contact glass vf-contact"><h2>Контакти</h2><a class="vf-contact-row" href="tel:+380988946366">Телефон · +380 98 894 63 66 <span>›</span></a><a class="vf-contact-row" href="https://www.instagram.com/vietnam.fd/" target="_blank" rel="noopener noreferrer">Instagram · @vietnam.fd <span>›</span></a><a class="vf-contact-row" href="https://drive.google.com/file/d/1PLLrrgFsONOBlc2LU6ZaXvbT9eHbj1ha/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Оригінальне меню PDF <span>›</span></a><p class="vf-note">Ціни з наданого меню; наявність, склад, алергени та умови замовлення уточнюйте у ресторані.</p></section>
-</div>
-<nav class="dock vf-dlv-dock" aria-label="Нижня навігація">
-<button class="dock-btn" id="dockCat" data-label="Меню" aria-label="Категорії"><img src="DockIconMenu.png" alt=""></button>
-<button class="dock-btn" id="dockSearch" data-label="Пошук" aria-label="Пошук"><span class="vf-dock-symbol" aria-hidden="true">⌕</span></button>
-<button class="dock-btn" id="openCart" data-label="Кошик" aria-label="Кошик"><img src="DockIconKorzina.png" alt=""><span class="cart-badge" id="cartBadge">0</span></button>
-<button class="dock-btn" id="dockView" data-label="Вигляд" aria-label="Змінити вигляд" aria-pressed="false"><img src="DockIconWien.png" alt=""></button>
-<a class="dock-btn vf-dock-home" href="HOME.html#allRestaurantsSection" data-label="Головна" aria-label="Усі ресторани"><span class="vf-dock-symbol" aria-hidden="true">⌂</span></a>
-</nav>
-<dialog class="sheet open vf-dlv-sheet" id="catSheet" aria-labelledby="catTitle"><div class="sheet-handle" aria-hidden="true"></div><button class="sheet-close" data-close="catSheet" aria-label="Закрити">✕</button><h3 id="catTitle">Категорії</h3><div class="group" id="catSheetList"></div></dialog>
-<dialog class="sheet open vf-dlv-sheet" id="navSheet" aria-labelledby="navTitle"><div class="sheet-handle" aria-hidden="true"></div><button class="sheet-close" data-close="navSheet" aria-label="Закрити">✕</button><h3 id="navTitle">VIETNAM.FD</h3><div class="vf-menu-links"><a class="btn ghost" href="HOME.html#allRestaurantsSection">Усі ресторани</a><button class="btn ghost" id="navSearch">Пошук</button><button class="btn ghost" id="navCart">Кошик</button><a class="btn ghost" href="#contactSection" id="navContact">Контакти</a></div></dialog>
-<dialog class="sheet open dish-sheet vf-dlv-sheet" id="dishSheet" aria-labelledby="dishTitle">
-<div class="sheet-handle" aria-hidden="true"></div><button class="sheet-close" data-close="dishSheet" aria-label="Закрити">✕</button>
-<div class="dish-head"><div class="dish-title"><h3 id="dishTitle">Страва</h3><div class="muted" id="dishSub"></div></div><div class="dish-price" id="dishPrice"></div></div>
-<div id="dishMedia" class="dish-media" hidden></div><div class="dish-body"><div class="dish-desc" id="dishDesc"></div><div class="section" id="dishVariantGroup"><div class="muted">Варіант</div><div class="group" id="dishOptions"></div></div><div class="dish-note"><label for="dishNote" class="muted">Коментар до страви</label><textarea id="dishNote" maxlength="300" placeholder="Наприклад, без цибулі…"></textarea></div></div><div class="dish-actions"><button class="btn ghost" id="dishMinus" aria-label="Зменшити кількість">−</button><strong class="dish-qty" id="dishQty">1</strong><button class="btn ghost" id="dishPlus" aria-label="Збільшити кількість">+</button><button class="btn primary" id="dishAddBtn">Додати</button></div></dialog>
-<dialog class="sheet open vf-dlv-sheet" id="cart" aria-labelledby="cartTitle"><div class="sheet-handle" aria-hidden="true"></div><button class="sheet-close" data-close="cart" aria-label="Закрити">✕</button><h3 id="cartTitle">Кошик · VIETNAM.FD</h3><div class="cart-lines" id="cartItems"></div><div class="section"><div class="muted">Бажаний тип замовлення</div><div class="group" id="orderType"><button class="chip active" data-type="У закладі">У закладі</button><button class="chip" data-type="На виніс">На виніс</button><button class="chip" data-type="Уточнити доставку">Доставка*</button></div></div><p class="vf-note">* Доступність доставки й оплати уточнюйте у VIETNAM.FD. Список не є підтвердженим замовленням.</p><div class="checkout"><strong id="total"></strong><button id="copy" class="btn primary">Копіювати замовлення</button><a class="btn ghost vf-call" href="tel:+380988946366">Зателефонувати ресторану</a><button class="btn ghost" id="clear">Очистити кошик</button></div><p id="status" class="vf-status" role="status"></p></dialog>
-<script src="vietnam-fd-photos.js"></script>
-<script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0a0616" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="DRAGON GO" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>VIETNAM.FD — DRAGON GO</title>
+  <link rel="icon" href="logo.png"/>
+  <link rel="apple-touch-icon" href="app-icon-180.png" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="dragon-theme.css">
+
+  <style>
+    .more-row{display:flex;align-items:center;justify-content:space-between;padding:16px 14px;border-top:1px solid rgba(255,255,255,.08);text-decoration:none;color:inherit}
+    .more-row:first-child{border-top:none}
+    .more-left{display:flex;align-items:center;gap:12px}
+    .more-ico{width:22px;display:inline-flex;justify-content:center;opacity:.9}
+    .more-arrow{opacity:.6;font-size:22px;line-height:1}
+    .contact{margin:14px 0 0;padding:14px;border-radius:18px}
+    #contactSection{position:relative;margin:18px 0 0}
+    @media (min-width: 1280px) {
+      .app{padding-bottom:calc(var(--dock-h) + var(--safe-bottom) + 34px)}
+      .workspace-shell{
+        grid-template-columns:minmax(0, 1fr);
+        grid-template-areas:
+          "nav"
+          "tools"
+          "content";
+      }
+      #contactSection{margin:28px 0 0}
+      .dock{
+        left:50%;
+        right:auto;
+        bottom:26px;
+        transform:translateX(-50%);
+        width:min(620px, calc(100% - 48px));
+        min-height:68px;
+        flex-direction:row;
+        align-items:flex-start;
+        justify-content:space-between;
+        gap:4px;
+        padding:8px 10px;
+        border-radius:999px;
+      }
+      .dock-btn{
+        flex:1 1 0;
+        width:auto;
+        max-width:76px;
+        min-height:54px;
+        justify-content:flex-start;
+        gap:4px;
+        padding:4px 0;
+      }
+      .dock-btn::after{font-size:.68rem;letter-spacing:.03em}
+      body.sheet-open .dock{transform:translateX(-50%) translateY(16px) scale(.97)}
+      .mini-popup{
+        left:50%;
+        right:auto;
+        bottom:calc(var(--dock-h) + var(--safe-bottom) + 18px);
+        transform:translateX(-50%) translateY(12px);
+        max-width:min(360px, calc(100% - 18px));
+      }
+      .mini-popup.show{transform:translateX(-50%) translateY(0)}
+    }
+    .status-card{padding:12px;border-radius:16px;background:radial-gradient(circle at 14% 12%,rgba(255,255,255,.12),transparent 22%),linear-gradient(180deg,rgba(255,255,255,.08),rgba(86,53,160,.1),rgba(16,10,31,.72));border:1px solid rgba(226,214,255,.14);box-shadow:0 10px 22px rgba(7,4,16,.2),0 0 18px rgba(149,106,255,.1),inset 0 6px 10px rgba(255,255,255,.08),inset 0 -18px 24px rgba(6,3,18,.16),inset 0 2px 1px rgba(255,255,255,.62);color:#f7f2ff}
+    .pill-mini{display:inline-flex;align-items:center;justify-content:center;padding:2px 8px;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(102,66,184,.12),rgba(255,255,255,.04));border:1px solid rgba(226,214,255,.16);font-size:12px;color:#f0e8ff;box-shadow:inset 0 2px 4px rgba(255,255,255,.08),0 0 12px rgba(149,106,255,.08)}
+    .code {
+      font-family: "Space Grotesk", monospace;
+      font-size: 0.75rem;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(214,196,255,0.12);
+      padding: 0.2rem 0.5rem;
+      border-radius: 30px;
+      margin-left: 0.5rem;
+      font-weight: normal;
+      color: #efe6ff;
+      letter-spacing: 0.02em;
+    }
+    @media (max-width: 560px) {
+      .code { font-size: 0.7rem; padding: 0.15rem 0.4rem; }
+    }
+  </style>
+</head>
+<body class="vietnam-dlv-exact">
+  <div class="app">
+    <!-- Header -->
+    <header class="header">
+      <div class="bar">
+        <h1 class="brand" id="brandTap"><img class="mark" src="logo.png" alt="Logo"><span class="brand-label">DRAGON GO</span></h1>
+
+        <div class="lang">
+          <select id="langSel" aria-label="Language">
+            <option value="ru">🇺🇦 RU</option>
+            <option value="ua">🇺🇦 UA</option>
+            <option value="vn">🇻🇳 VN</option>
+            <option value="zh">🇨🇳 ZH</option>
+            <option value="pl">🇵🇱 PL</option>
+            <option value="de">🇩🇪 DE</option>
+          </select>
+        </div>
+
+        <button class="burger" id="burgerBtn" aria-haspopup="true" aria-expanded="false" aria-controls="navPop">☰</button>
+
+      <nav class="nav-pop bolt-drawer" id="navPop" role="menu" aria-label="Main menu">
+          <div class="nav-main">
+            <a href="https://jktigr.github.io/DRAGON-GO/HOME.html" id="navHome" role="menuitem">Головна</a>
+            <a href="market.html" id="navMarket" role="menuitem">Магазини</a>
+            <a href="#searchIn" id="navSearch" role="menuitem">Пошук</a>
+            <a href="#localOrders" id="navOrders" role="menuitem">Замовлення</a>
+            <a href="#localProfile" id="navProfil" role="menuitem">Профіль</a>
+          </div>
+
+          <div class="nav-delivery">
+            <p id="navDeliveryTitle">Замовити доставку їжі</p>
+            <a class="app-store-badge" href="https://jktigr.github.io/DRAGON-GO/HOME.html" aria-label="Download on the App Store">
+              <img src="images/icon/apple.png" alt="">
+              <span><small>Download on the</small><strong>App Store</strong></span>
+            </a>
+          </div>
+
+          <div class="lang-inline" role="none">🌐
+            <select id="langSelMenu" aria-label="Вибір мови в меню" data-i18n-aria-label="langMenuLabel">
+              <option value="ru">🇺🇦 RU</option>
+              <option value="ua">🇺🇦 UA</option>
+              <option value="vn">🇻🇳 VN</option>
+              <option value="zh">🇨🇳 ZH</option>
+              <option value="pl">🇵🇱 PL</option>
+              <option value="de">🇩🇪 DE</option>
+            </select>
+          </div>
+
+          <div class="nav-legal">
+            <a href="https://jktigr.github.io/DRAGON-GO/HOME.html#privacy" id="navPrivacy" role="menuitem">Конфіденційність</a>
+            <a href="https://jktigr.github.io/DRAGON-GO/HOME.html#cookies" id="navCookies" role="menuitem">Файли Cookies</a>
+            <a href="https://jktigr.github.io/DRAGON-GO/HOME.html#security" id="navSecurity" role="menuitem">Безпека</a>
+          </div>
+
+          <div class="nav-socials"><a href="https://www.instagram.com/vietnam.fd/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="images/icon/ig.png" alt=""></a></div><div class="nav-copy">DRAGON GO · VIETNAM.FD</div>
+      </nav>
+      </div>
+    </header>
+
+    
+  <div class="hero">
+    <div class="hero-media is-fallback" id="heroMedia"><img class="promo promo-fallback" id="heroCover" alt="Оригінальне меню VIETNAM.FD" decoding="async"><span class="venue-banner-name">VIETNAM.FD</span></div>
+    <div class="social">
+      <a href="#pay" class="social-link pay-switcher" id="paySwitcher" aria-label="Способи оплати"><img id="payIcon" src="images/icon/pay.png" alt="" class="pay-icon"><span id="payText" class="pay-text">Оплатити</span></a>
+      <a href="https://www.instagram.com/vietnam.fd/" class="social-link social-neon ig-neon" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="images/icon/ig.png" alt="Instagram"></a>
+      <a href="#map" class="social-link" id="mapButton" aria-label="Місцезнаходження"><img src="images/icon/maps.png" alt="Google Maps"></a>
+      <a href="#tiktok" class="social-link social-neon tt-neon" id="tiktokButton" aria-label="TikTok"><img src="images/icon/tt.png" alt="TikTok"></a>
+    </div>
+  </div>
+  <section class="workspace-shell" id="menuShell">
+    <nav class="cat-nav glass-nav"><div class="h-scroll" id="catPills" aria-label="Категорії"></div></nav>
+    <div class="top-tools"><div class="searchbar glass"><span class="icon">🔎</span><input id="searchIn" type="search" placeholder="Пошук страви / Search…" autocomplete="off" aria-label="Пошук"><button class="icon-btn" id="searchClear" aria-label="Очистити">✕</button></div>
+    <div class="statusbar glass"><span class="icon">📦</span><input id="statusCode" type="text" placeholder="Код замовлення (наприклад, VF1234)" autocomplete="off" aria-label="Код замовлення"><button class="btn mini" id="statusBtn">Статус</button></div><div class="status-result" id="statusResult" role="status" aria-live="polite"></div></div>
+    <main id="content"></main><p id="none" class="muted" hidden>Нічого не знайдено.</p>
+  </section>
+  <section id="contactSection" class="contact glass"><h2 id="contactTitle" style="margin:0 0 10px">📞 Контакти</h2>
+    <a class="more-row" href="tel:+380988946366"><span class="more-left"><span class="more-ico">📞</span><span><b>+380 98 894 63 66</b><div class="muted">VIETNAM.FD</div></span></span><span class="more-arrow">›</span></a>
+    <a class="more-row" href="https://www.instagram.com/vietnam.fd/" target="_blank" rel="noopener noreferrer"><span class="more-left"><span class="more-ico">◎</span><span><b>Instagram</b><div class="muted">@vietnam.fd</div></span></span><span class="more-arrow">›</span></a>
+    <a class="more-row" href="https://drive.google.com/file/d/1PLLrrgFsONOBlc2LU6ZaXvbT9eHbj1ha/view?usp=drivesdk" target="_blank" rel="noopener noreferrer"><span class="more-left"><span class="more-ico">📄</span><span><b>Menu 2.0 PDF</b><div class="muted">Оригінальне меню</div></span></span><span class="more-arrow">›</span></a><p id="menuNote" class="muted">Ціни з наданого меню. Актуальність, алергени та наявність уточнюйте у ресторані.</p>
+  </section>
+  <nav class="dock" aria-label="Нижня навігація">
+    <button class="dock-btn" id="dockCat" data-label="Меню"><img src="DockIconMenu.png" alt="Меню"></button>
+    <button class="dock-btn" id="dockLang" data-label="Мова"><img src="DockIconLang.png" alt="Мова"><span class="cart-badge" id="dockLangFlag">🇺🇦</span></button>
+    <button class="dock-btn" id="dockCart" data-label="Кошик"><img src="DockIconKorzina.png" alt="Кошик"><span class="cart-badge" id="cartBadge">0</span></button>
+    <button class="dock-btn" id="dockView" data-label="Вид сіткою"><img src="DockIconWien.png" alt="Вигляд"></button>
+    <button class="dock-btn" id="dockProfil" data-label="Профіль"><img src="profile.png" alt="Профіль"></button>
+  </nav>
+  <div class="mini-popup mini-popup-lang" id="langPopup"><button data-lang="ru">🇺🇦 RU</button><button data-lang="ua">🇺🇦 UA</button><button data-lang="vn">🇻🇳 VN</button><button data-lang="zh">🇨🇳 ZH</button><button data-lang="pl">🇵🇱 PL</button><button data-lang="de">🇩🇪 DE</button></div>
+  <dialog class="sheet vf-native-sheet" id="catSheet" aria-labelledby="catSheetTitle"><div class="sheet-handle"></div><button class="sheet-close" data-close="catSheet" aria-label="Закрити">✕</button><h3 id="catSheetTitle">Категорії</h3><div class="group" id="catSheetList"></div></dialog>
+  <dialog class="sheet dish-sheet vf-native-sheet" id="dishSheet" aria-labelledby="dishTitle"><div class="sheet-handle"></div><button class="sheet-close" data-close="dishSheet" aria-label="Закрити">✕</button><div class="dish-head"><div class="dish-title"><h3 id="dishTitle">—</h3><div class="muted" id="dishSub"></div></div><div class="dish-price" id="dishPrice"></div></div><div class="dish-media" id="dishMedia" hidden></div><div class="dish-body"><div class="dish-desc" id="dishDesc"></div><div class="section" id="dishVariantGroup"><div class="muted" id="variantLabel">Варіант</div><div class="group" id="dishOptions"></div></div><div class="dish-note"><label for="dishNote" class="muted" id="dishNoteLabel">Коментар</label><textarea id="dishNote" maxlength="300" placeholder="Наприклад, без цибулі…"></textarea></div></div><div class="dish-actions"><button class="btn ghost" id="dishMinus">−</button><div class="dish-qty" id="dishQty">1</div><button class="btn ghost" id="dishPlus">+</button><button class="btn primary" id="dishAddBtn">Додати</button></div></dialog>
+  <dialog class="sheet vf-native-sheet" id="sheet" aria-labelledby="sheetTitle"><div class="sheet-handle"></div><button class="sheet-close" data-close="sheet" aria-label="Закрити">✕</button><h3 id="sheetTitle">Ваше замовлення</h3><div class="cart-lines" id="cartLines"></div><div class="section"><div class="muted" id="orderTypeTitle">Тип замовлення</div><div class="group" id="orderType"><button class="chip active" data-ot="on_site" id="otOnSite">У закладі</button><button class="chip" data-ot="takeaway" id="otTakeaway">На виніс</button><button class="chip" data-ot="delivery" id="otDelivery">Доставка</button></div><div class="field" id="tableField"><label id="tableLbl" for="tableNo">Столик (обов'язково)</label><input id="tableNo" type="number" min="1" inputmode="numeric" placeholder="5"></div><div class="field" id="takeawayField" hidden><label id="pickupLbl" for="pickupIn">Через скільки забрати (хв)</label><input id="pickupIn" type="number" min="5" step="5" placeholder="15"></div><div class="field" id="addrField" hidden><label id="addrLbl" for="address">Адреса доставки</label><textarea id="address" placeholder="Місто, вулиця, будинок"></textarea></div><div class="field"><label id="phoneLbl" for="phone">Телефон (необов'язково)</label><input id="phone" type="tel" placeholder="+380"></div></div><div class="checkout"><div class="muted" id="cartMeta"></div><p class="muted" id="cartNotice">Замовлення передається ресторану вручну. Онлайн-оплату не підключено.</p><button class="btn primary" id="checkoutBtn">Оплатити</button><button class="btn ghost" id="clearBtn">Очистити кошик</button><p id="cartError" role="status"></p></div></dialog>
+  <dialog class="sheet payment-sheet vf-native-sheet" id="paymentSheet" aria-labelledby="paymentTypeTitle"><div class="sheet-handle"></div><button class="sheet-close" data-close="paymentSheet" aria-label="Закрити">✕</button><h3 id="paymentTypeTitle">Спосіб оплати</h3><div class="group" id="paymentType"><button class="chip active" data-pay="card" id="payCard">Картка</button><button class="chip" data-pay="cash" id="payCash">Готівка</button><button class="chip" data-pay="liqpay" id="payLiqpay">LiqPay</button></div><p id="payNotice" class="muted">Реквізити VIETNAM.FD не підтверджені. Оберіть бажаний спосіб і зв'яжіться з рестораном.</p><div class="checkout"><button class="btn primary" id="paymentOkBtn">Копіювати чернетку</button><a class="btn ghost vf-call" href="tel:+380988946366" id="payContact">Зателефонувати</a><p id="paymentStatus" role="status"></p></div></dialog>
+  <dialog class="sheet vf-native-sheet" id="moreSheet" aria-labelledby="moreSheetTitle"><div class="sheet-handle"></div><button class="sheet-close" data-close="moreSheet" aria-label="Закрити">✕</button><h3 id="moreSheetTitle">VIETNAM.FD</h3><div id="moreContent"></div></dialog>
+  <dialog class="sheet vf-native-sheet" id="profileSheet" aria-labelledby="profileTitle"><div class="sheet-handle"></div><button class="sheet-close" data-close="profileSheet" aria-label="Закрити">✕</button><h3 id="profileTitle">Профіль</h3><a class="more-row" href="profil.html"><span>DRAGON GO</span><span>›</span></a><h4 id="historyTitle">Чернетки замовлень VIETNAM.FD</h4><div id="localOrders"></div></dialog>
+  </div>
+  <script src="vietnam-fd-photos.js"></script>
+  <script>
 const DATA=[["Перші страви",[["Суп Фо","Рисова локшина, зелень, бульйон · 1000 мл","Телятина:165|Курка:165|Телятина та курка:185|Шашлик:195","Phở"],["Суп Бун","Рисова вермішель, зелень, бульйон · 1000 мл","Креветки та тофу:305|Смажений короп:235|Котлети ча на грилі:195","Bún"],["Суп зі скляною локшиною та бамбуком (Мієн Манг)","Скляна локшина, бамбук, зелень · 1000 мл","Качка:305|Курка:245|Телятина:245","Miến Măng"],["Суп із червоною рисовою локшиною (Бань Да До)","Червона рисова локшина у стилі Хайфона · 1000 мл","Креветки:305|Смажений короп:280|Телятина:195","Bánh Đa Đỏ"],["Суп Бун із бамбуком","Рисова вермішель, бамбук, зелень · 1000 мл","Качка:275|Курка:215|Телятина:215","Bún Măng"],["Рибний суп з ананасом (Кань Ка)","Рибний суп з ананасом, помідором та зеленню · 600 мл",185,"Canh Cá Diêu Hồng"]]],["Закуски",[["Смажені роли Нем","Смажені роли в рисовому папері · 3 шт.","М’ясні:80|Веганські:80","Nem"],["Свіжі спринг-роли Нем","Роли з креветками, м’ясом, овочами та локшиною · 2 шт.",125,"Nem Sống"],["Парові пельмені з креветками","Пельмені з креветками та м’ясом на пару · 3 шт.",125,"Há Cảo Tôm"],["Креветки в паніровці","Креветки у в’єтнамській паніровці · 5 шт.",205,"Tôm Chiên Xù"],["Хрусткі роли Нем Зе","Смажені роли з креветками та м’ясом · 3 шт.",185,"Nem Rế"],["Курячі шашлички на грилі","Курятина на грилі з арахісовим соусом · 2 шт.",120,"Gà Xiên"],["Літні роли Гой Куон","Літні роли з овочами та арахісовим соусом · 2 шт.","Авокадо:125|Курка:115|Телятина:115|Креветки у фритюрі:165|Лосось:135","Gỏi Cuốn"],["Набір закусок","Набір різних закусок","2 персони:325|3 персони:455|4 персони:605","Tapas Mix"],["Парова булочка Бань Бао","Булочка на пару · 1 шт.","М’ясна:60|Веганська:60","Bánh Bao"],["В’єтнамський сендвіч Бань Мі","Сендвіч з телятиною, паштетом та салатом на грилі · 1 шт.",75,"Bánh Mì"],["Креветки в кисло-солодкому соусі","Креветки в кисло-солодкому соусі · 9 шт.",325,"Tôm Chua Ngọt"]]],["Салати",[["Салат із капусти","Капуста, цибуля, морква, арахіс",55,"Salad Bắp Cải"],["Салат із куркою","Латук, курка, помідор, цибуля, огірок",75,"Salad Gà"],["Салат із телятиною та кукурудзою","Латук, телятина, огірок, цибуля, кукурудза",85,"Salad Bò Ngô"],["В’єтнамський салат із куркою","Курка, огірок, петрушка, арахіс",95,"Nộm Gà"],["В’єтнамський салат із телятиною","Телятина, цибуля, петрушка, кунжут",165,"Nộm Tái Bò"],["Салат під арахісовим соусом","Айсберг, перець, огірок, морква, арахісовий соус","Манго:110|Авокадо:135|Курка:125|Телятина:125|Креветки у фритюрі:205|Лосось:185","Salad Sốt Lạc"],["Салат із королівським латуком","Латук короля, овочі, кунжут","Телятина:205|Креветки:305|Курка:205","Nộm Rau Tiến Vua"],["Теплий овочевий салат","Теплий салат з овочами та кунжутом у соусі","Кальмар:155|Телятина:135|Курка:135","Rau Củ Quả Xào"]]],["Локшина",[["Смажена скляна локшина","Скляна локшина з овочами, кунжутом та соусом","Морепродукти:355|Телятина:170|Курка:170|Тофу:170","Miến Xào"],["Смажена рисова локшина","Рисова локшина із зеленню та морквою у соусі","Телятина:110|Курка:110|Тофу:110","Phở Xào"],["Локшина в соусі (Мі Чон)","Локшина швидкого приготування в соусі","Креветки:145|Телятина:115|Курка:115","Mì Trộn"],["Смажена скляна локшина з бамбуком","Скляна локшина з бамбуком та зеленню у соусі","Качка:365|Телятина:315|Курка:315|Бамбук:285","Miến Xào Măng"],["Рисова локшина з овочами (Фо Чон)","Рисова локшина з овочами та арахісом","Шашлик:155|Курка на грилі:155|Телятина:155|Смажений короп:205|Нем та телятина в соусі:185","Phở Trộn"]]],["Рис та гарячі страви",[["Смажений рис","Смажений рис з овочами та яйцем","Креветки:140|Курка:110|Телятина:110","Cơm Rang"],["Рис у соусі","Рис у соусі з кунжутом та салатом","Смажена курка:150|Свинина:150|Тофу:150","Cơm Sốt"],["Рис із тушкованим м’ясом","Рис з тушкованим м’ясом та морквою в соусі","Телятина:150|Курка:150","Cơm Thịt Xào"],["Рис із морепродуктами","Смажений рис з морепродуктами, овочами, кунжутом та яйцем",225,"Cơm Hải Sản"],["Короп на пивній парі","Короп із зеленню, локшиною на пивній парі",220,"Cá Hấp Bia"],["Смажена риба в томатному соусі","Смажена риба в томатному соусі",140,"Cá Diêu Hồng Sốt"],["Бань Мі на чавунній тарілці","Телятина з овочами, яйцем та хлібом на чавунній тарілці",195,"Bánh Mì Chảo"],["Качка у в’єтнамському соусі","Качка на грилі у в’єтнамському соусі",335,"Vịt Sốt"],["Рис та локшина","Гарніри","Рис:45|Рисова вермішель:65|Рисова локшина:65","Cơm / Bún / Phở"]]],["Десерти",[["Смажений банан","Зі згущеним молоком та кокосовою стружкою",95],["Клейкий рис з манго","На пару, у кокосовому соусі",110],["Смажений банан з морозивом","Зі згущеним молоком",110],["Клейкий рис з морозивом","Рис на пару",110]]],["Напої",[["Зелений чай","",45],["Зелений чай з жасмином","",45],["Зелений чай з лотосом","",45],["Зелений чай з льодом","",55],["Чорний чай","",45],["Чай з маракуєю","",65],["Чай з манго","",65],["Чай з полуницею","",65],["Чай з персиком","",65],["Коктейль із маракуєю","",90],["Коктейль із манго","",90],["Коктейль із полуницею","",90],["Коктейль із персиком","",90],["Цитрусовий коктейль","",90],["В’єтнамська розчинна кава","Зі згущеним молоком",45],["Айс кава","Зі згущеним молоком",90],["Айс кава з кокосовим сиропом","",100],["В’єтнамський айс бабл ті","",100],["В’єтнамський лимонад","",65],["Мохіто","",65],["Апельсиновий сік","",65],["Сік маракуї","",80],["Лічі газований напій","",80],["Манго газований напій","",80],["Маракуя газований напій","",80],["Маракуя — банка","0,3 л",85],["Манго — банка","0,3 л",85],["Лічі — банка","0,3 л",85],["Вода","0,5 л",40],["Pepsi","Original / Zero",45]]]];
 const $=id=>document.getElementById(id);
 const money=n=>n.toLocaleString('uk-UA')+' ₴';
@@ -45,29 +191,56 @@ const norm=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerC
 const el=(tag,cls,t)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(t!==undefined)e.textContent=t;return e};
 const photos=window.VIETNAM_FD_PHOTOS||{};
 if(photos.hero){$('heroCover').src=photos.hero;$('heroMedia').style.backgroundImage='linear-gradient(180deg,#100b1e4d,#0b0819),url("'+photos.hero+'")'}else $('heroCover').hidden=true;
-const KEY='dragon-go-vietnam-fd-list-v1', NOTEKEY=KEY+'-notes', VIEWKEY=KEY+'-view';
-let basket={},notes={},category='Усі',view='grid',orderType='У закладі',current=null,pick=0,quantity=1;
+const KEY='dragon-go-vietnam-fd-list-v1',NOTEKEY=KEY+'-notes',VIEWKEY=KEY+'-view',LANGKEY=KEY+'-lang',ORDERKEY=KEY+'-drafts';
+let basket={},notes={},category='Усі',view='grid',orderType='on_site',payment='card',current=null,pick=0,quantity=1,lang='ua',drafts=[],pending=null;
+const UI={
+ua:['Меню','Мова','Кошик','Вид сіткою','Вид списком','Профіль','Оплатити','Пошук страви / Search…','Код замовлення','Статус','Категорії','Усі','Додати','Варіант','Коментар','Ваше замовлення','Тип замовлення','У закладі','На виніс','Доставка','Разом','Очистити кошик','Спосіб оплати','Картка','Готівка','Нічого не знайдено.','Кошик порожній.','Пошук','Головна','Магазини','Замовлення','Контакти','Копіювати чернетку','Зателефонувати','Чернетки замовлень','Фото відсутнє'],
+ru:['Меню','Язык','Корзина','Вид сеткой','Вид списком','Профиль','Оплатить','Поиск блюда / Search…','Код заказа','Статус','Категории','Все','Добавить','Вариант','Комментарий','Ваш заказ','Тип заказа','На месте','На вынос','Доставка','Итого','Очистить корзину','Способ оплаты','Карта','Наличные','Ничего не найдено.','Корзина пуста.','Поиск','Главная','Магазины','Заказы','Контакты','Скопировать черновик','Позвонить','Черновики заказов','Нет фото'],
+vn:['Thực đơn','Ngôn ngữ','Giỏ hàng','Dạng lưới','Dạng danh sách','Hồ sơ','Thanh toán','Tìm món ăn…','Mã đơn hàng','Trạng thái','Danh mục','Tất cả','Thêm','Lựa chọn','Ghi chú','Đơn của bạn','Loại đơn','Tại chỗ','Mang đi','Giao hàng','Tổng','Xóa giỏ hàng','Phương thức thanh toán','Thẻ','Tiền mặt','Không tìm thấy.','Giỏ hàng trống.','Tìm kiếm','Trang chủ','Cửa hàng','Đơn hàng','Liên hệ','Sao chép bản nháp','Gọi điện','Đơn nháp','Chưa có ảnh'],
+zh:['菜单','语言','购物车','网格','列表','个人资料','付款','搜索菜品…','订单编号','状态','分类','全部','添加','选项','备注','您的订单','订单类型','堂食','外带','配送','合计','清空购物车','付款方式','银行卡','现金','未找到。','购物车为空。','搜索','首页','商店','订单','联系','复制草稿','打电话','订单草稿','暂无图片'],
+pl:['Menu','Język','Koszyk','Siatka','Lista','Profil','Zapłać','Szukaj dania…','Kod zamówienia','Status','Kategorie','Wszystko','Dodaj','Wariant','Uwagi','Twoje zamówienie','Typ zamówienia','Na miejscu','Na wynos','Dostawa','Razem','Wyczyść koszyk','Metoda płatności','Karta','Gotówka','Brak wyników.','Koszyk jest pusty.','Szukaj','Strona główna','Sklepy','Zamówienia','Kontakt','Kopiuj szkic','Zadzwoń','Szkice zamówień','Brak zdjęcia'],
+de:['Menü','Sprache','Warenkorb','Raster','Liste','Profil','Bezahlen','Gericht suchen…','Bestellcode','Status','Kategorien','Alle','Hinzufügen','Variante','Kommentar','Deine Bestellung','Bestellart','Vor Ort','Zum Mitnehmen','Lieferung','Gesamt','Warenkorb leeren','Zahlungsart','Karte','Bargeld','Keine Ergebnisse.','Warenkorb leer.','Suche','Startseite','Geschäfte','Bestellungen','Kontakt','Entwurf kopieren','Anrufen','Bestellentwürfe','Kein Foto']
+};
+const cats={ua:['Перші страви','Закуски','Салати','Локшина','Рис та гарячі страви','Десерти','Напої'],ru:['Первые блюда','Закуски','Салаты','Лапша','Рис и горячие блюда','Десерты','Напитки'],vn:['Món nước','Khai vị','Salad','Mì','Cơm và món nóng','Tráng miệng','Đồ uống'],zh:['汤品','小吃','沙拉','面条','米饭和热菜','甜点','饮料'],pl:['Zupy','Przekąski','Sałatki','Makaron','Ryż i dania gorące','Desery','Napoje'],de:['Suppen','Vorspeisen','Salate','Nudeln','Reis und warme Gerichte','Desserts','Getränke']};
+const t=i=>UI[lang][i],catName=c=>c==='Усі'?t(11):cats[lang][DATA.findIndex(x=>x[0]===c)]||c;
 const catalog=new Map(),groups=new Map();
-DATA.forEach(([cat,items],ci)=>items.forEach(([name,desc,raw,original],i)=>{const key=ci+'-'+i, variants=typeof raw==='number'?[['',raw]]:raw.split('|').map(v=>{const [label,price]=v.split(':');return[label,Number(price)]});const itemsForDish=variants.map(([label,price],vi)=>{const id=key+'-'+vi, item={id,key,name,desc,original,label,price,cat};catalog.set(id,item);return item});groups.set(key,{key,cat,name,desc,original,variants:itemsForDish})}));
-try{const saved=JSON.parse(localStorage.getItem(KEY)||'{}');for(const [id,q] of Object.entries(saved))if(catalog.has(id)&&Number.isInteger(q)&&q>0&&q<=99)basket[id]=q;const n=JSON.parse(localStorage.getItem(NOTEKEY)||'{}');for(const [id,v] of Object.entries(n))if(basket[id]&&typeof v==='string')notes[id]=v.slice(0,300);view=localStorage.getItem(VIEWKEY)==='list'?'list':'grid'}catch(e){}
-function persist(){try{localStorage.setItem(KEY,JSON.stringify(basket));localStorage.setItem(NOTEKEY,JSON.stringify(notes));localStorage.setItem(VIEWKEY,view)}catch(e){}}
-function dialog(id){return $(id)}
-function open(id){const d=dialog(id);if(!d.open)d.showModal()}
-function close(id){const d=dialog(id);if(d.open)d.close()}
+DATA.forEach(([cat,items],ci)=>items.forEach(([name,desc,raw,original],i)=>{const key=ci+'-'+i,variants=typeof raw==='number'?[['',raw]]:raw.split('|').map(v=>{const [label,price]=v.split(':');return[label,Number(price)]});const itemsForDish=variants.map(([label,price],vi)=>{const id=key+'-'+vi,item={id,key,name,desc,original,label,price,cat};catalog.set(id,item);return item});groups.set(key,{key,cat,name,desc,original,variants:itemsForDish})}));
+try{const saved=JSON.parse(localStorage.getItem(KEY)||'{}');for(const [id,q] of Object.entries(saved))if(catalog.has(id)&&Number.isInteger(q)&&q>0&&q<=99)basket[id]=q;const n=JSON.parse(localStorage.getItem(NOTEKEY)||'{}');for(const [id,v] of Object.entries(n))if(basket[id]&&typeof v==='string')notes[id]=v.slice(0,300);view=localStorage.getItem(VIEWKEY)==='list'?'list':'grid';const l=localStorage.getItem(LANGKEY);if(UI[l])lang=l;const d=JSON.parse(localStorage.getItem(ORDERKEY)||'[]');if(Array.isArray(d))drafts=d.filter(x=>x&&typeof x.code==='string'&&typeof x.text==='string').slice(0,20)}catch(e){}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(basket));localStorage.setItem(NOTEKEY,JSON.stringify(notes));localStorage.setItem(VIEWKEY,view);localStorage.setItem(LANGKEY,lang);localStorage.setItem(ORDERKEY,JSON.stringify(drafts))}catch(e){}}
+function open(id){closeNav();$('langPopup').classList.remove('show');const d=$(id);if(!d.open){d.showModal();document.body.classList.add('sheet-open');document.body.style.overflow='hidden'}}
+function close(id){const d=$(id);if(d.open)d.close()}
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>close(b.dataset.close));
-document.querySelectorAll('dialog').forEach(d=>{d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom) d.close()}})});
-function change(id,delta){if(!catalog.has(id))return;const q=Math.max(0,Math.min(99,(basket[id]||0)+delta));if(q){basket[id]=q}else{delete basket[id];delete notes[id]}update();render()}
+document.querySelectorAll('dialog').forEach(d=>{d.addEventListener('close',()=>{if(!document.querySelector('dialog[open]')){document.body.classList.remove('sheet-open');document.body.style.overflow=''}});d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}})});
+function closeNav(){$('navPop').classList.remove('open');$('burgerBtn').setAttribute('aria-expanded','false');document.body.classList.remove('drawer-open')}
+$('burgerBtn').onclick=e=>{e.stopPropagation();const x=$('navPop').classList.toggle('open');$('burgerBtn').setAttribute('aria-expanded',String(x));document.body.classList.toggle('drawer-open',x)};
+document.addEventListener('click',e=>{if(!$('navPop').contains(e.target)&&!$('burgerBtn').contains(e.target))closeNav();if(!$('langPopup').contains(e.target)&&!$('dockLang').contains(e.target))$('langPopup').classList.remove('show')});
+$('brandTap').onclick=()=>location.href='HOME.html';
+function setLang(l){if(!UI[l])return;lang=l;document.documentElement.lang=l==='ua'?'uk':l;for(const id of ['langSel','langSelMenu'])$(id).value=l;$('dockLangFlag').textContent={ua:'🇺🇦',ru:'🇺🇦',vn:'🇻🇳',zh:'🇨🇳',pl:'🇵🇱',de:'🇩🇪'}[l];const ids={payText:6,statusBtn:9,catSheetTitle:10,variantLabel:13,dishNoteLabel:14,sheetTitle:15,orderTypeTitle:16,otOnSite:17,otTakeaway:18,otDelivery:19,clearBtn:21,paymentTypeTitle:22,payCard:23,payCash:24,none:25,navSearch:27,navHome:28,navMarket:29,navOrders:30,contactTitle:31,paymentOkBtn:32,payContact:33,historyTitle:34,profileTitle:5,navProfil:5,checkoutBtn:6};for(const [id,i] of Object.entries(ids))if($(id))$(id).textContent=t(i);$('searchIn').placeholder=t(7);$('statusCode').placeholder=t(8);for(const [id,i] of [['dockCat',0],['dockLang',1],['dockCart',2],['dockView',view==='grid'?3:4],['dockProfil',5]]){$(id).dataset.label=t(i);$(id).setAttribute('aria-label',t(i))}buildPills();update();render();persist()}
+$('langSel').onchange=e=>setLang(e.target.value);$('langSelMenu').onchange=e=>setLang(e.target.value);$('dockLang').onclick=e=>{e.stopPropagation();$('langPopup').classList.toggle('show')};$('langPopup').querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{setLang(b.dataset.lang);$('langPopup').classList.remove('show')});
 function totals(){let count=0,sum=0;for(const [id,q] of Object.entries(basket)){count+=q;sum+=catalog.get(id).price*q}return {count,sum}}
-function update(){const {count,sum}=totals();persist();$('cartBadge').textContent=count;$('openCart').setAttribute('aria-label','Кошик: '+count+' · '+money(sum));$('total').textContent='Разом: '+money(sum);$('cartItems').replaceChildren();if(!count)$('cartItems').append(el('p','vf-empty','Кошик порожній.'));for(const [id,q] of Object.entries(basket)){const o=catalog.get(id),row=el('div','line vf-cart-row'),left=el('div');left.append(el('strong','',o.name+(o.label?' · '+o.label:'')),el('div','muted',money(o.price)+' × '+q));if(notes[id])left.append(el('div','muted',notes[id]));const controls=el('div','qty');for(const [label,delta] of [['−',-1],['+',1]]){const b=el('button','',label);b.type='button';b.setAttribute('aria-label',(delta>0?'Додати ':'Прибрати ')+o.name);b.onclick=()=>change(id,delta);controls.append(b);if(delta<0)controls.append(el('span','',q))}row.append(left,controls);$('cartItems').append(row)}$('copy').disabled=!count}
-function setCat(cat){category=cat;document.querySelectorAll('[data-cat]').forEach(b=>{b.classList.toggle('active',b.dataset.cat===cat);b.setAttribute('aria-pressed',String(b.dataset.cat===cat))});render()}
-function photo(key,name){const img=el('img');img.src=photos[key];img.alt='Фото з меню: '+name;img.loading='lazy';img.decoding='async';return img}
-function dish(g){current=g;pick=0;quantity=1;$('dishTitle').textContent=g.name;$('dishSub').textContent=g.cat;$('dishDesc').textContent=g.desc||'Склад уточнюйте у ресторані.';$('dishNote').value='';$('dishMedia').replaceChildren();$('dishMedia').hidden=!photos[g.key];if(photos[g.key]){const thumb=el('div','dish-thumb vf-dish-thumb');thumb.append(photo(g.key,g.name));$('dishMedia').append(thumb)}$('dishVariantGroup').hidden=g.variants.length===1&&!g.variants[0].label;$('dishOptions').replaceChildren();g.variants.forEach((v,i)=>{const b=el('button','chip'+(i===0?' active':''),(v.label||'Стандарт')+' · '+money(v.price));b.type='button';b.setAttribute('aria-pressed',String(i===0));b.onclick=()=>{pick=i;$('dishOptions').querySelectorAll('button').forEach((x,j)=>{x.classList.toggle('active',j===i);x.setAttribute('aria-pressed',String(j===i))});refreshDish()};$('dishOptions').append(b)});refreshDish();open('dishSheet')}
-function refreshDish(){if(!current)return;$('dishPrice').textContent=money(current.variants[pick].price);$('dishQty').textContent=quantity;$('dishAddBtn').textContent='Додати · '+money(current.variants[pick].price*quantity);$('dishMinus').disabled=quantity<=1;$('dishPlus').disabled=quantity>=99}
+function change(id,delta){if(!catalog.has(id))return;const q=Math.max(0,Math.min(99,(basket[id]||0)+delta));if(q)basket[id]=q;else{delete basket[id];delete notes[id]}update();render()}
+function update(){const {count,sum}=totals();persist();$('cartBadge').textContent=count;$('cartBadge').style.display=count?'flex':'none';$('dockCart').setAttribute('aria-label',t(2)+': '+count+' · '+money(sum));$('cartMeta').textContent=t(20)+': '+money(sum);$('cartLines').replaceChildren();if(!count)$('cartLines').append(el('p','muted',t(26)));for(const [id,q] of Object.entries(basket)){const o=catalog.get(id),row=el('div','line'),left=el('div');left.append(el('strong','',o.name+(o.label?' · '+o.label:'')),el('div','muted',money(o.price)+' × '+q));if(notes[id])left.append(el('div','muted',notes[id]));const controls=el('div','qty');for(const [label,delta] of [['−',-1],['+',1]]){const b=el('button','',label);b.type='button';b.onclick=()=>change(id,delta);controls.append(b);if(delta<0)controls.append(el('span','',q))}row.append(left,controls);$('cartLines').append(row)}$('checkoutBtn').disabled=!count}
+function setCat(cat,scroll=false){category=cat;document.querySelectorAll('[data-cat]').forEach(b=>{b.classList.toggle('active',b.dataset.cat===cat);b.setAttribute('aria-pressed',String(b.dataset.cat===cat))});render();if(scroll)$('content').scrollIntoView({block:'start',behavior:'smooth'})}
+function buildPills(){$('catPills').replaceChildren();$('catSheetList').replaceChildren();['Усі',...DATA.map(x=>x[0])].forEach(cat=>{for(const [id,cls] of [['catPills','pill'],['catSheetList','chip']]){const b=el('button',cls+(cat===category?' active':''),catName(cat));b.type='button';b.dataset.cat=cat;b.setAttribute('aria-pressed',String(cat===category));b.onclick=()=>{close('catSheet');setCat(cat,true)};$(id).append(b)}})}
+function photo(key,name){const img=el('img');img.src=photos[key];img.alt=name;img.loading='lazy';img.decoding='async';return img}
+function dish(g){current=g;pick=0;quantity=1;$('dishTitle').textContent=g.name;$('dishSub').textContent=(g.original?g.original+' · ':'')+catName(g.cat);$('dishDesc').textContent=g.desc||'Склад уточнюйте у ресторані.';$('dishNote').value='';$('dishMedia').replaceChildren();$('dishMedia').hidden=!photos[g.key];if(photos[g.key]){const thumb=el('div','dish-thumb venue-dish-thumb');thumb.append(photo(g.key,g.name));$('dishMedia').append(thumb)}$('dishVariantGroup').hidden=g.variants.length===1&&!g.variants[0].label;$('dishOptions').replaceChildren();g.variants.forEach((v,i)=>{const b=el('button','chip'+(i===0?' active':''),(v.label||t(13))+' · '+money(v.price));b.type='button';b.setAttribute('aria-pressed',String(i===0));b.onclick=()=>{pick=i;$('dishOptions').querySelectorAll('button').forEach((x,j)=>{x.classList.toggle('active',j===i);x.setAttribute('aria-pressed',String(j===i))});refreshDish()};$('dishOptions').append(b)});refreshDish();open('dishSheet')}
+function refreshDish(){if(!current)return;$('dishPrice').textContent=money(current.variants[pick].price);$('dishQty').textContent=quantity;$('dishAddBtn').textContent=t(12)+' · '+money(current.variants[pick].price*quantity);$('dishMinus').disabled=quantity<=1;$('dishPlus').disabled=quantity>=99}
 $('dishMinus').onclick=()=>{quantity=Math.max(1,quantity-1);refreshDish()};$('dishPlus').onclick=()=>{quantity=Math.min(99,quantity+1);refreshDish()};$('dishAddBtn').onclick=()=>{if(!current)return;const id=current.variants[pick].id,n=$('dishNote').value.trim();if(n)notes[id]=n;change(id,quantity);close('dishSheet')};
-function render(){const q=norm($('search').value.trim());$('menu').replaceChildren();let found=0;for(const [cat] of DATA){if(category!=='Усі'&&category!==cat)continue;const sec=el('section','menu-section vf-section');sec.append(el('h2','',cat));const list=el('div','list vf-list'+(view==='list'?' as-list':''));for(const g of groups.values()){if(g.cat!==cat||q&&!norm([g.name,g.original,g.desc,g.cat,...g.variants.map(x=>x.label)].join(' ')).includes(q))continue;found++;const card=el('article','card vf-card'+(photos[g.key]?' vf-has-photo':' vf-no-photo'));const wrap=el('div','thumb-wrap'),thumb=el('button','thumb vf-thumb');thumb.type='button';thumb.setAttribute('aria-label','Деталі: '+g.name);thumb.onclick=()=>dish(g);if(photos[g.key])thumb.append(photo(g.key,g.name));else thumb.append(el('span','vf-no-photo-label','Фото відсутнє'));const info=el('button','info','ℹ');info.type='button';info.setAttribute('aria-label','Деталі: '+g.name);info.onclick=()=>dish(g);wrap.append(thumb,info);const name=el('button','name vf-name',g.name);name.type='button';name.onclick=()=>dish(g);card.append(wrap,name);if(g.desc)card.append(el('p','desc vf-desc',g.desc));const foot=el('div','foot vf-foot'),min=Math.min(...g.variants.map(v=>v.price)),max=Math.max(...g.variants.map(v=>v.price));const price=el('div','price',(min===max?'':'від ')+money(min));foot.append(price);const n=g.variants.reduce((s,v)=>s+(basket[v.id]||0),0);if(g.variants.length===1&&n){const controls=el('div','qty');for(const [label,delta] of [['−',-1],['+',1]]){const b=el('button','',label);b.type='button';b.setAttribute('aria-label',(delta===1?'Додати ':'Прибрати ')+g.name);b.onclick=()=>change(g.variants[0].id,delta);controls.append(b);if(delta<0)controls.append(el('span','',n))}foot.append(controls)}else{const b=el('button','add',n?'У кошику: '+n:'+ Додати');b.type='button';b.onclick=()=>dish(g);foot.append(b)}card.append(foot);list.append(card)}if(list.children.length){sec.append(list);$('menu').append(sec)}}$('none').hidden=found>0;$('dockView').setAttribute('aria-pressed',String(view==='list'));$('dockView').classList.toggle('active',view==='list')}
-['Усі',...DATA.map(x=>x[0])].forEach(cat=>{for(const [id,cls] of [['tabs','pill'],['catSheetList','chip']]){const b=el('button',cls+(cat==='Усі'?' active':''),cat);b.type='button';b.dataset.cat=cat;b.setAttribute('aria-pressed',String(cat==='Усі'));b.onclick=()=>{setCat(cat);close('catSheet');$('menu').scrollIntoView({block:'start',behavior:'smooth'})};$(id).append(b)}});
-$('search').oninput=()=>{if(category!=='Усі')setCat('Усі');else render()};$('searchClear').onclick=()=>{$('search').value='';setCat('Усі');$('search').focus()};$('dockCat').onclick=()=>open('catSheet');$('dockSearch').onclick=()=>{$('search').scrollIntoView({block:'center',behavior:'smooth'});$('search').focus()};$('dockView').onclick=()=>{view=view==='grid'?'list':'grid';persist();render()};$('openCart').onclick=()=>{$('status').textContent='';open('cart')};$('navButton').onclick=()=>open('navSheet');$('navSearch').onclick=()=>{close('navSheet');$('dockSearch').click()};$('navCart').onclick=()=>{close('navSheet');$('openCart').click()};$('navContact').onclick=()=>close('navSheet');
-$('orderType').querySelectorAll('[data-type]').forEach(b=>b.onclick=()=>{orderType=b.dataset.type;$('orderType').querySelectorAll('[data-type]').forEach(x=>x.classList.toggle('active',x===b))});$('clear').onclick=()=>{basket={};notes={};update();render();$('status').textContent='Кошик очищено.'};
-$('copy').onclick=async()=>{const rows=Object.entries(basket).map(([id,q])=>{const o=catalog.get(id);return o.name+(o.label?' ('+o.label+')':'')+' × '+q+' — '+money(o.price*q)+(notes[id]?' · '+notes[id]:'')});const txt=['VIETNAM.FD','Тип: '+orderType,...rows,$('total').textContent].join('\n');try{await navigator.clipboard.writeText(txt);$('status').textContent='Скопійовано. Надішліть список ресторану.'}catch(e){const t=el('textarea');t.value=txt;t.setAttribute('aria-label','Список для копіювання');$('status').replaceChildren(t);t.select()}};
-render();update();
+function render(){const q=norm($('searchIn').value.trim());$('content').replaceChildren();let found=0;for(const [cat] of DATA){if(category!=='Усі'&&category!==cat)continue;const sec=el('section','menu-section');sec.append(el('h2','',catName(cat)));const list=el('div','list'+(view==='list'?' as-list':''));for(const g of groups.values()){if(g.cat!==cat||q&&!norm([g.name,g.original,g.desc,g.cat,...g.variants.map(x=>x.label)].join(' ')).includes(q))continue;found++;const card=el('article','card'+(g.variants.length>1?' has-opts':''));const wrap=el('div','thumb-wrap'),thumb=el('div','thumb venue-thumb');thumb.onclick=()=>dish(g);if(photos[g.key])thumb.append(photo(g.key,g.name));else thumb.append(el('span','venue-no-photo',t(35)));const info=el('button','info','ℹ');info.type='button';info.setAttribute('aria-label',g.name);info.onclick=()=>dish(g);wrap.append(thumb,info);const name=el('div','name',g.name);name.tabIndex=0;name.setAttribute('role','button');name.onclick=()=>dish(g);name.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();dish(g)}};card.append(wrap,name);if(g.desc)card.append(el('p','desc',g.desc));const foot=el('div','foot'),min=Math.min(...g.variants.map(v=>v.price)),max=Math.max(...g.variants.map(v=>v.price));foot.append(el('div','price',(min===max?'':'від ')+money(min)));const n=g.variants.reduce((s,v)=>s+(basket[v.id]||0),0);if(g.variants.length===1&&n){const controls=el('div','qty');for(const [label,delta] of [['−',-1],['+',1]]){const b=el('button','',label);b.type='button';b.onclick=()=>change(g.variants[0].id,delta);controls.append(b);if(delta<0)controls.append(el('span','',n))}foot.append(controls)}else{const b=el('button','add',n?'('+n+') '+t(12):t(12));b.type='button';b.onclick=()=>dish(g);foot.append(b)}card.append(foot);list.append(card)}if(list.children.length){sec.append(list);$('content').append(sec)}}$('none').hidden=found>0;$('dockView').dataset.label=t(view==='grid'?3:4);$('dockView').setAttribute('aria-pressed',String(view==='list'))}
+$('searchIn').oninput=()=>{if(category!=='Усі')setCat('Усі');else render()};$('searchClear').onclick=()=>{$('searchIn').value='';setCat('Усі');$('searchIn').focus()};$('dockCat').onclick=()=>open('catSheet');$('dockView').onclick=()=>{view=view==='grid'?'list':'grid';persist();render()};$('dockCart').onclick=()=>{$('cartError').textContent='';open('sheet')};
+$('navSearch').onclick=e=>{e.preventDefault();closeNav();$('searchIn').scrollIntoView({block:'center'});$('searchIn').focus()};
+function profile(){closeNav();$('localOrders').replaceChildren();if(!drafts.length)$('localOrders').append(el('p','muted','Ще немає чернеток.'));for(const d of drafts){const row=el('div','status-card');row.append(el('strong','',d.code+' · '+money(Number(d.sum)||0)),el('div','muted','Чернетка · не відправлено'));$('localOrders').append(row)}open('profileSheet')}
+$('dockProfil').onclick=profile;$('navProfil').onclick=e=>{e.preventDefault();profile()};$('navOrders').onclick=e=>{e.preventDefault();profile()};
+$('orderType').querySelectorAll('[data-ot]').forEach(b=>b.onclick=()=>{orderType=b.dataset.ot;$('orderType').querySelectorAll('[data-ot]').forEach(x=>x.classList.toggle('active',x===b));$('tableField').hidden=orderType!=='on_site';$('takeawayField').hidden=orderType!=='takeaway';$('addrField').hidden=orderType!=='delivery';$('cartError').textContent=''});
+$('clearBtn').onclick=()=>{basket={};notes={};update();render();$('cartError').textContent='Кошик очищено.'};
+function orderData(){const typeLabel={on_site:'У закладі',takeaway:'На виніс',delivery:'Доставка (потрібно уточнити)'}[orderType];const field=orderType==='on_site'?'tableNo':orderType==='takeaway'?'pickupIn':'address';const v=$(field).value.trim();if(!v||(field==='tableNo'&&(!Number.isInteger(Number(v))||Number(v)<1))||(field==='pickupIn'&&(!Number.isFinite(Number(v))||Number(v)<5))){$('cartError').textContent='Заповніть обов’язкове поле типу замовлення.';$(field).focus();return null}return {typeLabel,detail:(field==='tableNo'?'Столик: ':field==='pickupIn'?'Забрати через (хв): ':'Адреса: ')+v,phone:$('phone').value.trim()}}
+$('checkoutBtn').onclick=()=>{if(!totals().count)return;const d=orderData();if(!d)return;pending=d;close('sheet');open('paymentSheet');$('paymentStatus').textContent=''};
+$('paymentType').querySelectorAll('[data-pay]').forEach(b=>b.onclick=()=>{payment=b.dataset.pay;$('paymentType').querySelectorAll('[data-pay]').forEach(x=>x.classList.toggle('active',x===b));$('paymentStatus').textContent=payment==='liqpay'?'LiqPay VIETNAM.FD не підключено.':''});
+$('paymentOkBtn').onclick=async()=>{if(!pending||!totals().count){close('paymentSheet');$('dockCart').click();return}const code='VF'+Date.now().toString(36).toUpperCase().slice(-7);const rows=Object.entries(basket).map(([id,q])=>{const o=catalog.get(id);return o.name+(o.label?' ('+o.label+')':'')+' × '+q+' — '+money(o.price*q)+(notes[id]?' · '+notes[id]:'')});const text=['VIETNAM.FD',code,'Тип: '+pending.typeLabel,pending.detail,...(pending.phone?['Телефон: '+pending.phone]:[]),...rows,'Разом: '+money(totals().sum),'Бажаний спосіб: '+{card:'картка',cash:'готівка',liqpay:'уточнити LiqPay'}[payment],'Чернетка — оплату й доставку потрібно підтвердити у ресторані.'].join('\n');drafts.unshift({code,sum:totals().sum,text});drafts=drafts.slice(0,20);persist();try{await navigator.clipboard.writeText(text);$('paymentStatus').textContent='Чернетку '+code+' скопійовано. Надішліть ресторану.'}catch(e){const box=el('textarea');box.value=text;$('paymentStatus').replaceChildren(box);box.select()}};
+$('statusBtn').onclick=()=>{const code=$('statusCode').value.trim().toUpperCase(),d=drafts.find(x=>x.code===code);$('statusResult').replaceChildren(el('div','status-card',d?d.code+' · Чернетка (не відправлено ресторану) · '+money(d.sum):'Код не знайдено серед локальних чернеток VIETNAM.FD.'))};$('statusCode').onkeydown=e=>{if(e.key==='Enter')$('statusBtn').click()};
+function more(title,body,link,label){$('moreSheetTitle').textContent=title;const p=el('p','muted',body);$('moreContent').replaceChildren(p);if(link){const a=el('a','btn primary vf-call',label);a.href=link;if(link.startsWith('https:')){a.target='_blank';a.rel='noopener noreferrer'}$('moreContent').append(a)}open('moreSheet')}
+$('paySwitcher').onclick=e=>{e.preventDefault();if(totals().count)$('dockCart').click();else more(t(22),'Реквізити для онлайн-оплати VIETNAM.FD не підтверджені. Зв’яжіться з рестораном.','tel:+380988946366',t(33))};
+$('mapButton').onclick=e=>{e.preventDefault();more('Google Maps','Адресу VIETNAM.FD в оригінальному меню не вказано. Уточніть у ресторані.','tel:+380988946366',t(33))};
+$('tiktokButton').onclick=e=>{e.preventDefault();more('TikTok','Офіційний TikTok не підтверджено. Перейдіть до Instagram, зазначеного в меню.','https://www.instagram.com/vietnam.fd/','Instagram')};
+setLang(lang);
 </script></body></html>
