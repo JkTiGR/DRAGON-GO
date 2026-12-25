@@ -21,3 +21,80 @@ body:not(.island) .workspace-shell .cat-nav{top:calc(env(safe-area-inset-top,0px
 body.dragon-kassa-page.locked header.dg-unified-header{display:none!important}
 @media(max-width:350px){body header.dg-unified-header>.bar{grid-template-columns:minmax(0,1fr) 55px 38px!important;gap:4px!important;padding-inline:5px!important}body header.dg-unified-header .brand .mark{width:23px!important;height:23px!important;flex-basis:23px!important}}
 @media print{header.dg-unified-header{display:none!important}}
+
+/* Shared full DRAGON GO burger: same menu hierarchy and glass surface on each header. */
+body header.dg-unified-header[data-dg-common]>.bar {
+  overflow: visible !important;
+  align-items:center!important;
+  padding-block:3px!important;
+  gap:5px!important;
+}
+body header.dg-unified-header[data-dg-common]>.bar>.dg-shared-menu,
+body.dragon-entry-home.dg-scroll-morph header.dg-unified-header[data-dg-common]>.bar>.dg-shared-menu.bolt-drawer {
+  position:absolute!important;
+  inset:calc(100% + 7px) 0 auto!important;
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  grid-area:auto!important;
+  width:100%!important;
+  min-width:0!important;
+  height:auto!important;
+  max-height:0!important;
+  overflow:hidden!important;
+  overscroll-behavior:contain;
+  margin:0!important;
+  padding:0 14px!important;
+  gap:0!important;
+  border:1px solid transparent!important;
+  border-radius:22px!important;
+  background:linear-gradient(160deg,rgba(45,33,78,.98),rgba(12,9,28,.98))!important;
+  box-shadow:0 18px 40px #0009, inset 0 1px 0 #ffffff25!important;
+  -webkit-backdrop-filter:blur(22px) saturate(145%)!important;
+  backdrop-filter:blur(22px) saturate(145%)!important;
+  opacity:0!important;
+  visibility:hidden;
+  pointer-events:none!important;
+  transform:translateY(-5px) scale(.985)!important;
+  transform-origin:top center;
+  transition:opacity .18s ease,transform .32s cubic-bezier(.22,1,.36,1),max-height .32s cubic-bezier(.22,1,.36,1),padding .25s ease,visibility .32s;
+  z-index:1002!important;
+}
+body header.dg-unified-header[data-dg-common]>.bar>.dg-shared-menu.open,
+body.dragon-entry-home.dg-scroll-morph header.dg-unified-header[data-dg-common]>.bar>.dg-shared-menu.bolt-drawer.open {
+  max-height:min(76vh,640px)!important;
+  max-height:min(calc(100dvh - max(4px,env(safe-area-inset-top)) - 72px),640px)!important;
+  overflow-y:auto!important;
+  padding:13px 14px 16px!important;
+  border-color:rgba(232,218,255,.27)!important;
+  transform:translateY(0) scale(1)!important;
+  opacity:1!important;
+  visibility:visible;
+  pointer-events:auto!important;
+}
+body header.dg-unified-header[data-dg-common]>.bar>.dg-shared-menu[hidden]{display:none!important}
+body header.dg-unified-header[data-dg-common] .dg-shared-menu .nav-main,
+body header.dg-unified-header[data-dg-common] .dg-shared-menu .nav-legal{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:2px!important}
+body header.dg-unified-header[data-dg-common] .dg-shared-menu .nav-main a,
+body header.dg-unified-header[data-dg-common] .dg-shared-menu .nav-legal a{
+  display:flex!important;align-items:center;min-height:36px!important;padding:7px 9px!important;margin:0!important;border-radius:9px!important;
+  font:700 .92rem/1.3 "Manrope",system-ui,sans-serif!important;color:#f7f2ff!important;text-decoration:none!important;overflow-wrap:anywhere;
+}
+body header.dg-unified-header[data-dg-common] .dg-shared-menu .nav-legal a{min-height:32px!important;font-weight:500!important}
+body header.dg-unified-header[data-dg-common] .dg-shared-menu .nav-main a:hover,
+body header.dg-unified-header[data-dg-common] .dg-shared-menu .nav-legal a:hover{background:rgba(255,255,255,.08)}
+.dg-shared-menu .dg-menu-shortcuts{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;padding-top:10px;border-top:1px solid #ffffff14}
+body header.dg-unified-header[data-dg-common] .dg-menu-shortcuts a{display:inline-flex!important;align-items:center;min-height:30px;padding:6px 9px!important;border:1px solid #ffffff15;border-radius:9px!important;color:#e6dcff!important;background:#ffffff06;text-decoration:none;font:650 .75rem/1.2 system-ui,sans-serif!important}
+body header.dg-unified-header[data-dg-common] .dg-shared-menu .nav-delivery{margin-top:17px!important;padding:0 9px!important}
+body header.dg-unified-header[data-dg-common] .dg-shared-menu .nav-delivery p{font:700 .86rem/1.4 system-ui,sans-serif!important;margin:0 0 7px!important;color:#f7f2ff!important}
+body header.dg-unified-header[data-dg-common] .dg-shared-menu .app-store-badge{min-height:44px!important;padding:6px 12px!important;border-radius:12px!important;background:#0b0818!important}
+body header.dg-unified-header[data-dg-common] .dg-shared-menu .lang-inline{margin:15px 0 0!important;min-height:37px!important;padding:5px 9px!important;color:white!important}
+body header.dg-unified-header[data-dg-common] .dg-shared-menu .lang-inline select{color:white!important;min-width:84px!important;background:transparent!important}
+body header.dg-unified-header[data-dg-common] .dg-shared-menu .lang-inline select option{color:white;background:#21183d}
+body header.dg-unified-header[data-dg-common] .dg-shared-menu .nav-legal{margin-top:14px!important}
+body header.dg-unified-header[data-dg-common] .dg-shared-menu .nav-socials{display:flex!important;justify-content:center!important;align-items:center!important;gap:20px!important;margin:12px 0 0!important;padding:13px 0 0!important;border-top:1px solid #ffffff14}
+body header.dg-unified-header[data-dg-common] .dg-shared-menu .nav-socials a,
+body header.dg-unified-header[data-dg-common] .dg-shared-menu .dg-social-disabled{display:grid!important;place-items:center;width:26px;height:26px;color:white;font-weight:900;font-size:17px}
+body header.dg-unified-header[data-dg-common] .dg-shared-menu .nav-socials img{width:17px!important;height:17px!important;object-fit:contain;filter:grayscale(1) brightness(2)}
+body header.dg-unified-header[data-dg-common] .dg-shared-menu .dg-social-disabled{opacity:.32;cursor:default}
+body header.dg-unified-header[data-dg-common] .dg-shared-menu .nav-copy{margin:12px 0 0!important;padding:0!important;color:#c3b9d7!important;font:600 .74rem/1.4 system-ui,sans-serif!important;text-align:center}
+@media(prefers-reduced-motion:reduce){body header.dg-unified-header[data-dg-common]>.bar>.dg-shared-menu{transition:none!important}}

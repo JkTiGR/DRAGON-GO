@@ -1,4 +1,4 @@
-const CACHE_NAME = "dragon-go-shell-v26";
+const CACHE_NAME = "dragon-go-shell-v27";
 const APP_SHELL = [
   "./",
   "./HOME.html",
@@ -11,6 +11,10 @@ const APP_SHELL = [
   "./monitor_klient.html",
   "./admin.html",
   "./dragon-theme.css",
+  "./dragon-header.css",
+  "./dragon-header.js",
+  "./mao.html",
+  "./vietnam-fd.html",
   "./dragon_go.webmanifest",
   "./manifest.json",
   "./sw.js",
