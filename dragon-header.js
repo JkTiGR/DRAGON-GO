@@ -68,11 +68,12 @@ function init(){
   };
   function close(){
    panel.classList.remove("open");btn.setAttribute("aria-expanded","false");
-   if(simple)panel.hidden=true;
+   panel.inert=true;
+   panel.setAttribute("aria-hidden","true");
   }
   if(simple){
-   panel.hidden=true;
-   btn.addEventListener("click",e=>{e.stopPropagation();if(panel.classList.contains("open"))close();else{panel.hidden=false;panel.classList.add("open");btn.setAttribute("aria-expanded","true")}});
+   panel.hidden=false;
+   btn.addEventListener("click",e=>{e.stopPropagation();if(panel.classList.contains("open"))close();else{panel.classList.add("open");btn.setAttribute("aria-expanded","true")}});
    document.addEventListener("click",e=>{if(!h.contains(e.target))close()});
   }
   if(!native){
@@ -91,6 +92,41 @@ function init(){
   window.addEventListener("storage",e=>{if(e.key===LANG_KEY)render(e.newValue)});
   document.addEventListener("keydown",e=>{if(e.key==="Escape"&&panel.classList.contains("open")){close();if(native)document.body.classList.remove("drawer-open");btn.focus()}});
   render(simple||mao?read()||sel.value:sel.value||read());
+  // Keep the bar's real 47px layout while its single glass surface follows the
+  // expanding panel. Track native page-specific open/close handlers as well.
+  const bar=h.querySelector(".bar");
+  if(bar){
+   panel.hidden=false;
+   h.dataset.dgExpand="true";
+   let lastHeight=-1;
+   const syncSurface=()=>{
+    const height=panel.getBoundingClientRect().height;
+    if(Math.abs(height-lastHeight)>.05){
+     bar.style.setProperty("--dg-menu-height",height.toFixed(2)+"px");
+     bar.style.setProperty("--dg-menu-reveal",String(Math.min(1,height/47)));
+     lastHeight=height;
+    }
+   };
+   function syncOpen(){
+    const open=panel.classList.contains("open");
+    panel.inert=!open;
+    panel.setAttribute("aria-hidden",String(!open));
+    btn.setAttribute("aria-expanded",String(open));
+    syncSurface();
+   }
+   if(typeof MutationObserver==="function"){
+    const observer=new MutationObserver(syncOpen);
+    observer.observe(panel,{attributes:true,attributeFilter:["class"]});
+   }
+   if(typeof ResizeObserver==="function"){
+    const observer=new ResizeObserver(syncSurface);
+    observer.observe(panel);
+   }else{
+    panel.addEventListener("transitionend",syncSurface);
+    window.addEventListener("resize",syncSurface,{passive:true});
+   }
+   syncOpen();
+  }
  }
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();

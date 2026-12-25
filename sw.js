@@ -1,4 +1,4 @@
-const CACHE_NAME = "dragon-go-pwa-v41";
+const CACHE_NAME = "dragon-go-pwa-v42";
 const APP_SHELL = [
   "./",
   "./index.html",
