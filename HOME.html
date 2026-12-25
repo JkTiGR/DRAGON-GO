@@ -1495,6 +1495,8 @@
 @media (max-width:767px), (max-width:900px) and (orientation:landscape) {
   body.dragon-entry-home.dg-scroll-morph {
     --dg-gutter: 16px;
+    --dg-expanded-radius: 35px;
+    --dg-transition-time: 360ms;
     overflow-x: clip;
   }
   body.dragon-entry-home.dg-scroll-morph > .app {
@@ -1509,31 +1511,31 @@
   body.dragon-entry-home.dg-scroll-morph header.dg-unified-header > .bar {
     --dg-compact-inset: calc(var(--dg-progress, 0) * 12px);
     width: calc(100% - var(--dg-compact-inset)) !important;
-    max-width: 100% !important;
+    max-width: calc(540px + (1 - var(--dg-progress, 0)) * 400px) !important;
     margin: 0 auto !important;
-    padding-inline: 9px !important;
+    padding: 3px calc(16px - var(--dg-progress, 0) * 7px) !important;
+    align-items: center !important;
     border: 1px solid transparent !important;
     background: transparent !important;
     box-shadow: none !important;
-    backdrop-filter: none !important;
-    -webkit-backdrop-filter: none !important;
-    border-radius: 23px !important;
+    backdrop-filter: blur(calc(var(--dg-progress, 0) * 24px)) saturate(calc(1 + var(--dg-progress, 0) * .65)) !important;
+    -webkit-backdrop-filter: blur(calc(var(--dg-progress, 0) * 24px)) saturate(calc(1 + var(--dg-progress, 0) * .65)) !important;
+    border-radius: calc(28px - var(--dg-progress, 0) * 5px) !important;
   }
   body.dragon-entry-home.dg-scroll-morph header.dg-unified-header > .bar::before {
     inset: -1px !important;
     border-radius: inherit !important;
     opacity: var(--dg-progress, 0) !important;
-    border: 1px solid rgba(235,225,255,.32);
+    border: 1px solid rgba(235,225,255,.35);
     background:
-      linear-gradient(180deg, rgba(243,239,255,.30), rgba(96,70,162,.25) 44%, rgba(19,12,43,.87) 85%),
-      rgba(22,16,43,.77) !important;
-    box-shadow: inset 0 1px 2px rgba(255,255,255,.62), inset 0 -1px 3px rgba(209,191,255,.15), 0 6px 17px #0005;
-    backdrop-filter: blur(22px) saturate(160%);
-    -webkit-backdrop-filter: blur(22px) saturate(160%);
+      linear-gradient(180deg,rgba(255,255,255,.30) 0%,rgba(107,86,170,.21) 36%,rgba(21,14,45,.74) 75%,rgba(17,12,35,.83)),
+      rgba(22,16,43,.43) !important;
+    box-shadow: inset 0 1px 2px rgba(255,255,255,.72), inset 0 -1px 4px rgba(183,164,255,.23), 0 7px 18px #0006;
     pointer-events:none;
   }
   body.dragon-entry-home.dg-scroll-morph.drawer-open header.dg-unified-header > .bar::before {
     opacity: 1 !important;
+    transition: opacity var(--dg-transition-time) cubic-bezier(.22,1,.36,1) !important;
   }
   body.dragon-entry-home.dg-scroll-morph header.dg-unified-header > .bar > .bolt-drawer.nav-pop {
     position:absolute !important;
@@ -1564,14 +1566,56 @@
     top: calc(var(--dg-surface-top, 0px) + var(--dg-progress, 0) * 47px);
     height: calc(var(--dg-surface-height, 0px) - var(--dg-progress, 0) * 47px);
     z-index: 0;
-    border-radius: 32px;
+    isolation: isolate;
+    border-radius: calc(var(--dg-expanded-radius) - var(--dg-progress, 0) * 5px);
     pointer-events: none;
-    border: 1px solid rgba(233,220,255,.24);
+    border: 1px solid rgba(224,211,255,.50);
     background:
-      radial-gradient(ellipse at 5% 0%,rgba(151,103,255,.15),transparent 42%),
-      radial-gradient(ellipse at 96% 8%,rgba(113,166,255,.12),transparent 35%),
-      linear-gradient(145deg,rgba(33,25,64,.98),rgba(12,10,26,.97) 48%,rgba(7,7,18,.99));
-    box-shadow: 0 18px 40px #07041466, inset 0 1px 0 rgba(255,255,255,.30), inset 2px 0 8px rgba(148,90,255,.12), inset -2px 0 8px rgba(98,158,255,.12);
+      radial-gradient(ellipse at 15% 0%,rgba(118,79,208,.32),transparent 40%),
+      radial-gradient(ellipse at 100% 30%,rgba(74,86,192,.12),transparent 44%),
+      linear-gradient(145deg,rgba(31,24,62,.96),rgba(15,12,31,.97) 48%,rgba(8,7,19,.98));
+    box-shadow: 0 18px 40px #07041466, 0 0 18px rgba(121,72,241,.14), inset 0 1px 2px rgba(255,255,255,.70), inset 2px 0 8px rgba(148,90,255,.30), inset -2px 0 8px rgba(98,158,255,.30), inset 0 -8px 22px rgba(123,61,255,.38);
+  }
+  /* Prism highlights remain on the contour, not on the content. */
+  @supports ((mask-composite: exclude) or (-webkit-mask-composite: xor)) {
+  body.dragon-entry-home.dg-scroll-morph .dg-morph-surface::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 3px;
+    border-radius: inherit;
+    opacity: calc(.92 - var(--dg-progress, 0) * .62);
+    pointer-events: none;
+    background: conic-gradient(from 35deg at 50% 50%, #bd85ff 0deg, #6b3ad9 47deg, #a7d7ff 105deg, #8e67ff 145deg, #fff0c6 202deg, #885ded 239deg, #d26df1 285deg, #fff5dc 326deg, #bd85ff 360deg);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+  }
+  }
+  body.dragon-entry-home.dg-scroll-morph .dg-morph-surface::after {
+    content: "";
+    position: absolute;
+    inset: 2px;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: calc(1 - var(--dg-progress, 0) * .7);
+    box-shadow: inset 0 2px 5px #fff8,inset 4px 0 7px #b07aff80,inset -4px 0 8px #6eafff70,inset 0 -5px 10px #a07aff90;
+  }
+  @media (max-width:359px) {
+    body.dragon-entry-home.dg-scroll-morph header.dg-unified-header > .bar {
+      padding-inline: 8px !important;
+    }
+    body.dragon-entry-home.dg-scroll-morph .hero h1 {
+      font-size: clamp(2.2rem, 10.9vw, 2.6rem);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    body.dragon-entry-home.dg-scroll-morph header.dg-unified-header > .bar::before,
+    body.dragon-entry-home.dg-scroll-morph header.dg-unified-header > .bar > .bolt-drawer.nav-pop {
+      transition: none !important;
+    }
+  
   }
   body.dragon-entry-home.dg-scroll-morph #topSection,
   body.dragon-entry-home.dg-scroll-morph #searchInput { scroll-margin-top: calc(max(4px,env(safe-area-inset-top)) + 60px); }
@@ -1707,11 +1751,12 @@
     }
     if (needsMeasure) { measure(); needsMeasure = false; }
     const y = Math.max(0, window.scrollY || document.documentElement.scrollTop);
-    const raw = Math.min(1, y / 47);
+    const raw = Math.min(1, y / 64);
     const p = reduced.matches ? (raw > 0.5 ? 1 : 0) : raw * raw * (3 - 2 * raw);
     if (p !== last) {
       app.style.setProperty("--dg-progress", String(p));
       header.dataset.morphState = p === 0 ? "expanded" : p === 1 ? "compact" : "transition";
+      header.dataset.morphDirection = last < 0 || p >= last ? "down" : "up";
       last = p;
     }
   }
