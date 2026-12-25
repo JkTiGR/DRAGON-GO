@@ -1,4 +1,4 @@
-const CACHE_NAME = "dragon-go-shell-v29";
+const CACHE_NAME = "dragon-go-shell-v30";
 const APP_SHELL = [
   "./",
   "./HOME.html",
@@ -6,6 +6,7 @@ const APP_SHELL = [
   "./index.html",
   "./kim-captcha.js",
   "./images/captcha-kim.png",
+  "./images/captcha-kim-bald.webp",
   "./market.html",
   "./profil.html",
   "./kassa_dragon.html",

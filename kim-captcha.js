@@ -4,6 +4,7 @@
   try {if(sessionStorage.getItem(key)==='ok')return;}catch(e){}
   const base=document.currentScript.src;
   const portrait=new URL('images/captcha-kim.png',base).href;
+  const baldPortrait=new URL('images/captcha-kim-bald.webp',base).href;
   let lang='ru';try{lang=localStorage.getItem('CD_LANG')||document.documentElement.lang||'ru';}catch(e){}
   const labels={
     ru:['Вы не из Северной Кореи?','Нет','Не скажу','Побрей Ким Чен Ына','Проведи пальцем или мышью по волосам.','Сбрить полоску','Готово!','Открыть DRAGON GO','Шуточная проверка, не проверяем гражданство.','Фото: Белый дом / Wikimedia Commons','Начать заново'],
@@ -31,6 +32,10 @@
   p{margin:0;color:#e4dbe7;font-size:14px;line-height:1.45}
   .stage{position:relative;width:100%;max-width:310px;aspect-ratio:450/420;margin:auto;overflow:hidden;isolation:isolate;border-radius:20px;background:#201b26;box-shadow:inset 0 0 0 1px #ffffff26;touch-action:none;user-select:none;-webkit-user-select:none}
   .stage img{display:block;width:100%;height:auto;pointer-events:none}
+  .stage .final-portrait{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;opacity:0;z-index:2;transition:opacity .25s ease;pointer-events:none}
+  .stage.revealing .final-portrait,.stage.complete .final-portrait{opacity:1}
+  .stage.complete > img:not(.final-portrait),.stage.complete svg{display:none!important}
+  .stage.complete .final-portrait{transition:none}
   .stage svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
   .stage.active{cursor:grab;outline:1px solid #ffffff40}
   .stage.active:active{cursor:grabbing}
@@ -54,6 +59,7 @@
     <div class="brand"><img src="${new URL('logo.png',base).href}" alt=""><span>DRAGON GO</span><span>CAPTCHA</span></div>
     <h1 id="kc-title"></h1><p id="kc-info"></p>
     <div class="stage" aria-label="Kim Jong Un"><img alt="Kim Jong Un" src="${portrait}" draggable="false">
+      <img class="final-portrait" id="bald-portrait" src="${baldPortrait}" alt="Kim Jong Un" draggable="false" aria-hidden="true">
       <svg viewBox="0 0 450 420" aria-hidden="true">
         <defs><clipPath id="hair"><path d="M121 143 L121 93 Q121 70 146 61 Q190 42 268 46 Q317 46 330 58 Q340 69 337 87 L335 140 Q319 121 302 109 Q260 81 218 87 Q174 89 143 124 Z"/></clipPath><linearGradient id="skin" x1="0" y1="0" x2="0.1" y2="1"><stop offset="0" stop-color="#aa7965"/><stop offset=".35" stop-color="#d29b83"/><stop offset=".7" stop-color="#e6ad95"/><stop offset="1" stop-color="#eab59f"/></linearGradient></defs>
         <g id="strips" clip-path="url(#hair)" fill="url(#skin)"></g>
@@ -64,25 +70,56 @@
     <div class="actions" id="question"><button class="primary" id="no"></button><button id="other"></button></div>
     <div class="actions" id="play" hidden><button class="primary" id="shave"></button><button id="reset"></button></div>
     <button class="primary" id="continue" hidden></button>
-    <div class="foot"><span id="disclaimer"></span><a href="https://commons.wikimedia.org/wiki/File:Kim_Jong-un_2019_(cropped).jpg" target="_blank" rel="noopener noreferrer" id="credit"></a></div>
+    <div class="foot"><span id="disclaimer"></span><a href="https://commons.wikimedia.org/wiki/File:Kim_Jong-un_2019_(cropped).jpg" target="_blank" rel="noopener noreferrer" id="credit"></a><span>Final image: Alexei Nikolsky / Kremlin.ru · CC BY 4.0 · digitally edited</span></div>
   </div></dialog>`;
   document.body.append(root);
   const $=id=>shadow.getElementById(id), dialog=shadow.querySelector('dialog'), stage=shadow.querySelector('.stage');
   const strips=$('strips'), size=12, width=220/size;
-  let shaved=new Set(), phase=0, pointer=null, previous=null, completed=false;
+  let shaved=new Set(), phase=0, pointer=null, previous=null, completed=false, finishing=false;
+  const finalImage=$('bald-portrait');
   $('kc-title').textContent=t[0];$('kc-info').hidden=true;$('no').textContent=t[1];$('other').textContent=t[2];$('shave').textContent=t[5];$('reset').textContent=t[10];$('continue').textContent=t[7];$('disclaimer').textContent=t[8];$('credit').textContent=t[9];
   function start(){phase=1;$('kc-info').hidden=false;$('kc-title').textContent=t[3];$('kc-info').textContent=t[4];$('question').hidden=true;$('play').hidden=false;$('progress').hidden=false;$('line').hidden=false;stage.classList.add('active');$('shave').focus();}
-  function update(){const pct=Math.round(shaved.size/size*100);$('counter').textContent=pct+'%';const meter=shadow.querySelector('.meter');meter.setAttribute('aria-valuenow',String(pct));meter.firstElementChild.style.width=pct+'%';
-    if(pct===100&&!completed){completed=true;phase=2;stage.classList.remove('active');$('line').hidden=true;$('kc-title').textContent=t[6];$('kc-info').textContent='✓';$('play').hidden=true;$('continue').hidden=false;$('continue').focus();}
+  function setProgress(pct){$('counter').textContent=pct+'%';const meter=shadow.querySelector('.meter');meter.setAttribute('aria-valuenow',String(pct));meter.firstElementChild.style.width=pct+'%';}
+  async function showFinal(){
+    if(finishing||completed)return;
+    finishing=true;phase=2;pointer=null;previous=null;
+    $('shave').disabled=true;$('reset').disabled=true;stage.classList.remove('active');
+    try{
+      // The 100% state is not reached until the actual final photo is loaded.
+      if(finalImage.complete&&!finalImage.naturalWidth)finalImage.src=baldPortrait+'?retry='+Date.now();
+      if(!finalImage.complete||!finalImage.naturalWidth){
+        await new Promise((resolve,reject)=>{
+          const cleanup=()=>{finalImage.removeEventListener('load',onLoad);finalImage.removeEventListener('error',onError);};
+          const onLoad=()=>{cleanup();resolve();};
+          const onError=()=>{cleanup();reject(new Error('Final portrait unavailable'));};
+          finalImage.addEventListener('load',onLoad);finalImage.addEventListener('error',onError);
+          if(finalImage.complete){if(finalImage.naturalWidth)onLoad();else onError();}
+        });
+      }
+      if(finalImage.decode)await finalImage.decode();
+      stage.classList.add('revealing');
+      if(!matchMedia('(prefers-reduced-motion: reduce)').matches)await new Promise(resolve=>setTimeout(resolve,260));
+      // Remove every overlay and the original portrait before reporting 100%.
+      stage.classList.add('complete');strips.replaceChildren();$('line').hidden=true;
+      finalImage.removeAttribute('aria-hidden');stage.querySelector('img:not(.final-portrait)').setAttribute('aria-hidden','true');
+      completed=true;setProgress(100);$('kc-title').textContent=t[6];$('kc-info').textContent='✓';$('play').hidden=true;$('continue').hidden=false;$('continue').focus();
+    }catch(e){
+      // Keep 99% and enable the shave button as a retry, rather than showing a broken final image.
+      phase=1;finishing=false;stage.classList.remove('revealing');stage.classList.add('active');$('shave').disabled=false;$('reset').disabled=false;
+    }
+  }
+  function update(){
+    if(shaved.size===size){if(!completed){setProgress(99);showFinal();}return;}
+    setProgress(Math.round(shaved.size/size*100));
   }
   function shave(i){if(phase!==1||i<0||i>=size||shaved.has(i))return;shaved.add(i);const rect=document.createElementNS('http://www.w3.org/2000/svg','rect');rect.setAttribute('x',String(119+i*width));rect.setAttribute('y','40');rect.setAttribute('width',String(width+.8));rect.setAttribute('height','110');strips.append(rect);update();}
   function point(e){const r=stage.getBoundingClientRect();return {x:(e.clientX-r.left)/r.width*450,y:(e.clientY-r.top)/r.height*420};}
   function hit(p){if(p.y>=42&&p.y<=150&&p.x>=119&&p.x<=339)shave(Math.min(size-1,Math.floor((p.x-119)/width)));}
   stage.addEventListener('pointerdown',e=>{if(phase!==1||pointer!==null||e.button!==0)return;e.preventDefault();pointer=e.pointerId;stage.setPointerCapture(pointer);previous=point(e);hit(previous);});
-  stage.addEventListener('pointermove',e=>{if(pointer!==e.pointerId||!previous)return;const next=point(e),steps=Math.max(1,Math.ceil(Math.hypot(next.x-previous.x,next.y-previous.y)/5));for(let i=1;i<=steps;i++)hit({x:previous.x+(next.x-previous.x)*i/steps,y:previous.y+(next.y-previous.y)*i/steps});previous=next;});
+  stage.addEventListener('pointermove',e=>{if(pointer!==e.pointerId||!previous)return;const from=previous,next=point(e),steps=Math.max(1,Math.ceil(Math.hypot(next.x-from.x,next.y-from.y)/5));for(let i=1;i<=steps&&phase===1;i++)hit({x:from.x+(next.x-from.x)*i/steps,y:from.y+(next.y-from.y)*i/steps});if(phase===1)previous=next;});
   for(const ev of ['pointerup','pointercancel','lostpointercapture'])stage.addEventListener(ev,e=>{if(pointer===e.pointerId){pointer=null;previous=null;}});
   $('no').addEventListener('click',start);$('other').addEventListener('click',start);
-  $('shave').addEventListener('click',()=>{for(let i=0;i<size;i++)if(!shaved.has(i)){shave(i);break;}});
+  $('shave').addEventListener('click',()=>{if(shaved.size===size){update();return;}for(let i=0;i<size;i++)if(!shaved.has(i)){shave(i);break;}});
   $('reset').addEventListener('click',()=>{shaved.clear();strips.replaceChildren();completed=false;update();});
   function finish(){try{sessionStorage.setItem(key,'ok');}catch(e){}dialog.close();root.remove();}
   $('continue').addEventListener('click',finish);
